@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>PromptBlud — AI Prompt Library</title>
+<meta name="description" content="A community-built library of tested AI prompts for ChatGPT, Claude, Midjourney, and Gemini. Free to copy."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#080808;--bg2:#0f0f0f;--surface:#141414;--surface2:#1c1c1c;
+  --border:#1f1f1f;--border2:#2a2a2a;
+  --text:#f5f5f5;--text2:#888;--text3:#444;
+  --accent:#76ff80;--accent2:#4dff5a;
+  --accent-dim:rgba(118,255,128,0.07);--accent-glow:rgba(118,255,128,0.14);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;overflow-x:hidden;font-size:15px;}
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:var(--bg);}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px;}
+
+nav{display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:60px;border-bottom:1px solid var(--border);background:rgba(8,8,8,0.92);backdrop-filter:blur(20px);position:sticky;top:0;z-index:200;}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:18px;color:var(--text);text-decoration:none;letter-spacing:-0.02em;}
+.nav-logo .dot{color:var(--accent);}
+.nav-links{display:flex;gap:0;align-items:center;}
+.nav-links a{color:var(--text3);text-decoration:none;font-size:11px;font-weight:600;padding:5px 14px;transition:color 0.15s;letter-spacing:0.04em;text-transform:uppercase;}
+.nav-links a:hover,.nav-links a.active{color:var(--text2);}
+.nav-right{display:flex;align-items:center;gap:10px;}
+.btn{font-size:11px;font-weight:700;padding:7px 18px;border-radius:3px;cursor:pointer;text-decoration:none;font-family:'Syne',sans-serif;transition:all 0.15s;letter-spacing:0.05em;text-transform:uppercase;}
+.btn-ghost{background:none;border:1px solid var(--border2);color:var(--text3);}
+.btn-ghost:hover{border-color:var(--text3);color:var(--text);}
+.btn-accent{background:var(--accent);border:1px solid var(--accent);color:#000;}
+.btn-accent:hover{background:var(--accent2);}
+
+.prompt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:4px;overflow:hidden;}
+.prompt-card{background:var(--bg);padding:24px;cursor:pointer;transition:background 0.12s;display:flex;flex-direction:column;gap:12px;}
+.prompt-card:hover{background:var(--surface);}
+.card-meta{display:flex;align-items:center;justify-content:space-between;}
+.card-tool{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;font-family:'Syne',sans-serif;}
+.tool-pip{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+.card-cat{font-size:10px;color:var(--text3);letter-spacing:0.06em;text-transform:uppercase;font-weight:500;}
+.card-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;line-height:1.3;color:var(--text);letter-spacing:-0.01em;}
+.card-preview{font-family:'DM Mono',monospace;font-size:10.5px;color:var(--text3);line-height:1.7;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;flex:1;}
+.card-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;}
+.card-tags{display:flex;gap:4px;flex-wrap:wrap;min-width:0;}
+.ctag{font-size:9px;letter-spacing:0.07em;text-transform:uppercase;font-weight:600;color:var(--text3);background:var(--surface2);padding:3px 7px;border-radius:2px;font-family:'Syne',sans-serif;}
+.card-view-btn{font-size:10px;font-weight:700;padding:5px 12px;border-radius:2px;border:1px solid var(--border2);background:none;color:var(--text3);cursor:pointer;font-family:'Syne',sans-serif;letter-spacing:0.06em;text-transform:uppercase;transition:all 0.12s;white-space:nowrap;flex-shrink:0;}
+.card-view-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-dim);}
+
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:1000;display:none;align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(8px);}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--bg2);border:1px solid var(--border2);border-radius:8px;max-width:680px;width:100%;max-height:90vh;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 40px 80px rgba(0,0,0,0.8);animation:slideUp 0.2s ease;}
+@keyframes slideUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+.modal-header{display:flex;align-items:flex-start;justify-content:space-between;padding:28px 28px 0;gap:16px;}
+.modal-meta{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.modal-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;line-height:1.2;letter-spacing:-0.02em;}
+.modal-close{background:var(--surface2);border:1px solid var(--border2);color:var(--text3);width:32px;height:32px;border-radius:4px;cursor:pointer;font-size:16px;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all 0.12s;}
+.modal-close:hover{background:var(--surface);color:var(--text);}
+.modal-body{padding:20px 28px;overflow-y:auto;flex:1;}
+.modal-prompt-box{background:var(--surface);border:1px solid var(--border2);border-radius:6px;padding:20px;font-family:'DM Mono',monospace;font-size:12.5px;color:var(--text2);line-height:1.8;white-space:pre-wrap;word-break:break-word;user-select:text;-webkit-user-select:text;cursor:text;}
+.modal-prompt-box .ph{color:var(--accent);font-weight:500;}
+.modal-footer{display:flex;align-items:center;justify-content:space-between;padding:16px 28px 24px;gap:12px;border-top:1px solid var(--border);}
+.credit-line{font-size:11px;color:var(--text3);}
+.copy-full-btn{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;padding:9px 20px;border-radius:3px;border:none;background:var(--accent);color:#000;cursor:pointer;letter-spacing:0.06em;text-transform:uppercase;transition:all 0.15s;}
+.copy-full-btn:hover{background:var(--accent2);}
+.copy-full-btn.copied{background:#3d9970;color:#fff;}
+
+.newsletter-bar{padding:48px 40px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:32px;background:var(--bg2);}
+.nl-text h3{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;letter-spacing:-0.02em;margin-bottom:4px;}
+.nl-text p{font-size:13px;color:var(--text2);font-weight:300;}
+.nl-form{display:flex;gap:8px;flex-shrink:0;}
+.nl-form input{background:var(--surface);border:1px solid var(--border2);border-radius:3px;padding:9px 16px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;outline:none;width:220px;transition:border-color 0.15s;}
+.nl-form input:focus{border-color:var(--accent);}
+.nl-form input::placeholder{color:var(--text3);}
+.nl-form button{background:var(--accent);border:none;border-radius:3px;padding:9px 20px;color:#000;font-family:'Syne',sans-serif;font-weight:700;font-size:11px;cursor:pointer;letter-spacing:0.06em;text-transform:uppercase;}
+.nl-form button:hover{background:var(--accent2);}
+footer{padding:40px;border-top:1px solid var(--border);}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;margin-bottom:32px;}
+.footer-brand-name{font-family:'Syne',sans-serif;font-weight:800;font-size:16px;letter-spacing:-0.02em;text-decoration:none;color:var(--text);}
+.footer-brand p{font-size:12px;color:var(--text3);line-height:1.7;margin-top:10px;font-weight:300;}
+.footer-col h4{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text3);margin-bottom:14px;}
+.footer-col ul{list-style:none;}
+.footer-col li{margin-bottom:8px;}
+.footer-col a{font-size:12px;color:var(--text3);text-decoration:none;transition:color 0.12s;font-weight:300;}
+.footer-col a:hover{color:var(--text);}
+.footer-bottom{display:flex;justify-content:space-between;font-family:'DM Mono',monospace;font-size:10px;color:var(--text3);border-top:1px solid var(--border);padding-top:20px;}
+
+@media(max-width:960px){.footer-top{grid-template-columns:1fr 1fr;}}
+@media(max-width:640px){nav{padding:0 20px;}.nav-links{display:none;}.prompt-grid{grid-template-columns:1fr;}.newsletter-bar{flex-direction:column;text-align:center;padding:40px 20px;}.nl-form{flex-direction:column;}.nl-form input{width:100%;}.footer-top{grid-template-columns:1fr;}footer{padding:28px 20px;}}
+
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;}
+.section-label{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text3);}
+.count-badge{font-family:'DM Mono',monospace;font-size:10px;color:var(--accent);background:var(--accent-dim);padding:2px 8px;border-radius:2px;border:1px solid rgba(118,255,128,0.15);}
+
+.hero{padding:96px 40px 72px;border-bottom:1px solid var(--border);position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(118,255,128,0.04) 0%,transparent 70%);pointer-events:none;}
+.hero-kicker{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:28px;font-family:'Syne',sans-serif;}
+.hero-kicker::before{content:'';width:20px;height:1px;background:var(--accent);}
+.hero-h1{font-family:'Syne',sans-serif;font-size:clamp(52px,7.5vw,100px);font-weight:800;line-height:0.88;letter-spacing:-0.04em;text-transform:uppercase;margin-bottom:24px;max-width:900px;}
+.hero-h1 em{font-style:normal;color:var(--accent);}
+.hero-sub{font-size:15px;color:var(--text2);max-width:500px;line-height:1.75;margin-bottom:40px;font-weight:300;}
+.hero-bottom{display:flex;align-items:center;gap:24px;flex-wrap:wrap;}
+.search-wrap{flex:1;max-width:480px;}
+.search-box{display:flex;background:var(--surface);border:1px solid var(--border2);border-radius:4px;overflow:hidden;transition:border-color 0.15s,box-shadow 0.15s;}
+.search-box:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow);}
+.search-box input{flex:1;background:none;border:none;outline:none;padding:13px 18px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;}
+.search-box input::placeholder{color:var(--text3);}
+.search-box button{background:var(--accent);border:none;padding:0 22px;color:#000;font-family:'Syne',sans-serif;font-weight:700;font-size:11px;cursor:pointer;letter-spacing:0.06em;text-transform:uppercase;transition:background 0.15s;}
+.search-box button:hover{background:var(--accent2);}
+.hero-stats{display:flex;gap:32px;}
+.hstat-n{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--text);letter-spacing:-0.03em;}
+.hstat-l{font-size:10px;color:var(--text3);letter-spacing:0.1em;text-transform:uppercase;margin-top:1px;}
+.ticker-wrap{overflow:hidden;border-bottom:1px solid var(--border);background:var(--bg2);padding:10px 0;}
+.ticker{display:flex;animation:ticker 45s linear infinite;}
+.ticker-item{white-space:nowrap;padding:0 32px;font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--text3);display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.ticker-item span{color:var(--accent);font-family:'Syne',sans-serif;}
+@keyframes ticker{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+.filter-bar{display:flex;gap:0;padding:0 40px;border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none;}
+.filter-bar::-webkit-scrollbar{display:none;}
+.filter-tab{padding:14px 20px;font-size:11px;font-weight:700;color:var(--text3);border:none;background:none;cursor:pointer;font-family:'Syne',sans-serif;letter-spacing:0.06em;text-transform:uppercase;transition:color 0.15s;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px;}
+.filter-tab:hover{color:var(--text2);}
+.filter-tab.active{color:var(--accent);border-bottom-color:var(--accent);}
+.main-content{padding:40px;}
+.bottom-grid{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--border);}
+.bottom-col{padding:40px;}
+.bottom-col:first-child{border-right:1px solid var(--border);}
+.col-title{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text3);margin-bottom:20px;}
+.hot-item{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--border);cursor:pointer;color:var(--text);transition:color 0.12s;}
+.hot-item:last-child{border-bottom:none;}
+.hot-item:hover{color:var(--accent);}
+.hot-num{font-family:'DM Mono',monospace;font-size:10px;color:var(--text3);width:18px;flex-shrink:0;}
+.hot-info{flex:1;min-width:0;}
+.hot-title{font-size:13px;font-weight:500;font-family:'Syne',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-0.01em;}
+.hot-tool{font-size:10px;color:var(--text3);margin-top:2px;letter-spacing:0.06em;text-transform:uppercase;font-weight:600;}
+.pack-item{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--border);}
+.pack-item:last-child{border-bottom:none;}
+.pack-name{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;letter-spacing:-0.01em;margin-bottom:3px;}
+.pack-desc{font-size:11px;color:var(--text3);line-height:1.5;}
+.pack-meta{font-size:10px;color:var(--accent);font-family:'Syne',sans-serif;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;white-space:nowrap;flex-shrink:0;padding-top:2px;}
+.submit-section{border-top:1px solid var(--border);display:grid;grid-template-columns:1fr 1fr;}
+.submit-left{padding:56px 40px;border-right:1px solid var(--border);}
+.submit-kicker{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;}
+.submit-h2{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;line-height:1.05;letter-spacing:-0.03em;margin-bottom:16px;}
+.submit-p{font-size:14px;color:var(--text2);line-height:1.75;margin-bottom:28px;font-weight:300;}
+.perk-list{display:flex;flex-direction:column;gap:8px;}
+.perk{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--text2);line-height:1.5;}
+.perk-dot{width:4px;height:4px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:8px;}
+.submit-right{padding:56px 40px;}
+.form-row{margin-bottom:16px;}
+.form-label{display:block;font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);margin-bottom:6px;}
+.form-input,.form-select,.form-textarea{width:100%;background:var(--surface);border:1px solid var(--border2);border-radius:3px;padding:10px 14px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;outline:none;transition:border-color 0.15s;appearance:none;}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-dim);}
+.form-input::placeholder,.form-textarea::placeholder{color:var(--text3);}
+.form-select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23444'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;}
+.form-textarea{min-height:110px;resize:vertical;font-family:'DM Mono',monospace;font-size:12px;line-height:1.7;}
+.form-grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.form-note{font-size:11px;color:var(--text3);margin-top:10px;line-height:1.5;}
+.submit-success{display:none;text-align:center;padding:60px 20px;}
+.submit-success.show{display:block;}
+.submit-success h3{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;margin-bottom:10px;}
+.submit-success p{font-size:13px;color:var(--text2);line-height:1.6;margin-bottom:20px;font-weight:300;}
+@media(max-width:960px){.bottom-grid,.submit-section{grid-template-columns:1fr;}.bottom-col:first-child{border-right:none;border-bottom:1px solid var(--border);}.submit-left{border-right:none;border-bottom:1px solid var(--border);}}
+@media(max-width:640px){.hero,.main-content,.submit-left,.submit-right,.bottom-col{padding-left:20px;padding-right:20px;}.hero{padding-top:60px;padding-bottom:60px;}.filter-bar{padding:0 20px;}.form-grid2{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="categories/../index.html">PromptBlud<span class="dot">.</span></a>
+  <div class="nav-links"><a href="categories/chatgpt-prompts.html">ChatGPT</a><a href="categories/claude-prompts.html">Claude</a><a href="categories/midjourney-prompts.html">Midjourney</a><a href="categories/gemini-prompts.html">Gemini</a><a href="categories/business-prompts.html">Business</a><a href="categories/writing-prompts.html">Writing</a><a href="categories/coding-prompts.html">Coding</a><a href="categories/study-prompts.html">Study</a></div>
+  <div class="nav-right">
+    <a href="categories/../submit/index.html" class="btn btn-ghost">Submit</a>
+    <a href="#newsletter" class="btn btn-accent">Weekly Drops</a>
+  </div>
+</nav>
+<section class="hero">
+  <div class="hero-kicker">AI Prompt Library</div>
+  <h1 class="hero-h1">The People's<br><em>Prompt Library.</em></h1>
+  <p class="hero-sub">Community-tested AI prompts for ChatGPT, Claude, Midjourney, and Gemini. Copy any prompt instantly.</p>
+  <div class="hero-bottom">
+    <div class="search-wrap">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search 86+ prompts..." onkeypress="if(event.key==='Enter')doSearch()"/>
+        <button onclick="doSearch()">Search</button>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-n">86+</div><div class="hstat-l">Prompts</div></div>
+      <div class="hstat"><div class="hstat-n">4</div><div class="hstat-l">AI Tools</div></div>
+      <div class="hstat"><div class="hstat-n">Free</div><div class="hstat-l">Always</div></div>
+    </div>
+  </div>
+</section>
+<div class="ticker-wrap" aria-hidden="true"><div class="ticker">
+  <div class="ticker-item"><span>ChatGPT</span> Cold Email That Gets Replies <span>&mdash;</span></div>
+  <div class="ticker-item"><span>Claude</span> Build a Business Strategy <span>&mdash;</span></div>
+  <div class="ticker-item"><span>Midjourney</span> Cinematic Portrait <span>&mdash;</span></div>
+  <div class="ticker-item"><span>Gemini</span> Current Events Briefing <span>&mdash;</span></div>
+  <div class="ticker-item"><span>ChatGPT</span> Viral Twitter Thread <span>&mdash;</span></div>
+  <div class="ticker-item"><span>Claude</span> Debug and Review My Code <span>&mdash;</span></div>
+  <div class="ticker-item"><span>Midjourney</span> Luxury Interior Design <span>&mdash;</span></div>
+  <div class="ticker-item"><span>ChatGPT</span> 90-Day Marketing Strategy <span>&mdash;</span></div>
+  <div class="ticker-item"><span>Claude</span> Deep Research on Any Topic <span>&mdash;</span></div>
+  <div class="ticker-item"><span>Midjourney</span> Minimalist Logo Mark <span>&mdash;</span></div>
+  <div class="ticker-item"><span>ChatGPT</span> Cold Email That Gets Replies <span>&mdash;</span></div>
+  <div class="ticker-item"><span>Claude</span> Build a Business Strategy <span>&mdash;</span></div>
+  <div class="ticker-item"><span>Midjourney</span> Cinematic Portrait <span>&mdash;</span></div>
+  <div class="ticker-item"><span>Gemini</span> Current Events Briefing <span>&mdash;</span></div>
+  <div class="ticker-item"><span>ChatGPT</span> Viral Twitter Thread <span>&mdash;</span></div>
+  <div class="ticker-item"><span>Claude</span> Debug and Review My Code <span>&mdash;</span></div>
+  <div class="ticker-item"><span>Midjourney</span> Luxury Interior Design <span>&mdash;</span></div>
+  <div class="ticker-item"><span>ChatGPT</span> 90-Day Marketing Strategy <span>&mdash;</span></div>
+  <div class="ticker-item"><span>Claude</span> Deep Research on Any Topic <span>&mdash;</span></div>
+  <div class="ticker-item"><span>Midjourney</span> Minimalist Logo Mark <span>&mdash;</span></div>
+</div></div>
+<div class="filter-bar" id="filterBar">
+  <button class="filter-tab active" onclick="filterBy('all',this)">All</button>
+  <button class="filter-tab" onclick="filterBy('ChatGPT',this)">ChatGPT</button>
+  <button class="filter-tab" onclick="filterBy('Claude',this)">Claude</button>
+  <button class="filter-tab" onclick="filterBy('Midjourney',this)">Midjourney</button>
+  <button class="filter-tab" onclick="filterBy('Gemini',this)">Gemini</button>
+  <button class="filter-tab" onclick="filterBy('Business',this)">Business</button>
+  <button class="filter-tab" onclick="filterBy('Writing',this)">Writing</button>
+  <button class="filter-tab" onclick="filterBy('Coding',this)">Coding</button>
+  <button class="filter-tab" onclick="filterBy('Study',this)">Study</button>
+</div>
+<div class="main-content">
+  <div class="section-head">
+    <span class="section-label">Prompts</span>
+    <span class="count-badge" id="countBadge">86 prompts</span>
+  </div>
+  <div class="prompt-grid" id="promptGrid"><div class="prompt-card" onclick="openModal('cg1')">
+  <div class="card-meta">
+    <span class="card-tool"><span class="tool-pip" style="background:#10b981"></span>ChatGPT</span>
+    <span class="card-cat">Email</span>
+  </div>
+  <div class="card-title">Cold Email That Gets Replies</div>
+  <div class="card-preview">Write a cold email to [name] at [company]. They are a [job title] in the [industry] industry. My product is [product description] and the key benefit for them is [specific benefit]. Requirements: under 150 words, conversational tone, zero buzzwords, subject line that creates curiosity without clickbait, end with a specific low-friction CTA such as a 15-minute call.</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Email</span><span class="ctag">Sales</span></div>
+    <button class="card-view-btn" onclick="event.stopPropagation();openModal('cg1')">View &#x2192;</button>
+  </div>
+</div><div class="prompt-card" onclick="openModal('cg2')">
+  <div class="card-meta">
+    <span class="card-tool"><span class="tool-pip" style="background:#10b981"></span>ChatGPT</span>
+    <span class="card-cat">Business</span>
+  </div>
+  <div class="card-title">Roast My Business Idea</div>
+  <div class="card-preview">Act as a brutally honest startup investor who has seen thousands of pitches fail. Analyze my business idea: [describe your idea]. Give me: 1) The 3 biggest structural flaws, 2) The most likely reason it fails within 12 months, 3) What a smarter version of this idea looks like, 4) The single question I have not asked that will determine everything. Be direct. Do not soften the feedback.</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Startup</span><span class="ctag">Strategy</span></div>
+    <button class="card-view-btn" onclick="event.stopPropagation();openModal('cg2')">View &#x2192;</button>
+  </div>
+</div><div class="prompt-card" onclick="openModal('cg3')">
+  <div class="card-meta">
+    <span class="card-tool"><span class="tool-pip" style="background:#10b981"></span>ChatGPT</span>
+    <span class="card-cat">Social Media</span>
+  </div>
+  <div class="card-title">Viral Twitter Thread</div>
+  <div class="card-preview">Write a Twitter thread about [topic] optimized for engagement. Structure: Tweet 1 is a bold hook under 280 characters, no question as the opener. Tweets 2 through 8 each deliver one specific insight, tip, or fact with concrete examples. Tweet 9 summarizes the key takeaway. Tweet 10 is a follow CTA. Use numbers and line breaks. No filler words.</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Twitter</span><span class="ctag">Content</span></div>
+    <button class="card-view-btn" onclick="event.stopPropagation();openModal('cg3')">View &#x2192;</button>
+  </div>
+</div><div class="prompt-card" onclick="openModal('cg4')">
+  <div class="card-meta">
+    <span class="card-tool"><span class="tool-pip" style="background:#10b981"></span>ChatGPT</span>
+    <span class="card-cat">Marketing</span>
+  </div>
+  <div class="card-title">90-Day Marketing Strategy</div>
+  <div class="card-preview">Create a 90-day marketing strategy for [business name] with a total budget of [amount]. Deliverables: two to three audience personas with demographics and pain points, top three channels with rationale for each, content themes per channel, key metrics to track weekly, a week-by-week action plan for the first month, and realistic targets. Give specific tactics, not just frameworks.</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Marketing</span><span class="ctag">Strategy</span></div>
+    <button class="card-view-btn" onclick="event.stopPropagation();openModal('cg4')">View &#x2192;</button>
+  </div>
+</div><div class="prompt-card" onclick="openModal('cg5')">
+  <div class="card-meta">
+    <span class="card-tool"><span class="tool-pip" style="background:#10b981"></span>ChatGPT</span>
+    <span class="card-cat">Ecommerce</span>
+  </div>
+  <div class="card-title">Product Description in 3 Formats</div>
+  <div class="card-preview">Write three product descriptions for [product name]. Key features: [list features]. Target customer: [describe]. Price point: [price]. Version 1: 50 words for marketplace listings. Version 2: 150 words for a product page. Version 3: 300 words in storytelling format. All three should lead with benefits not features and make the reader feel something.</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Copy</span><span class="ctag">Ecommerce</span></div>
+    <button class="card-view-btn" onclick="event.stopPropagation();openModal('cg5')">View &#x2192;</button>
+  </div>
+</div><div class="prompt-card" onclick="openModal('cg6')">
+  <div class="card-meta">
+    <span class="card-tool"><span class="tool-pip" style="background:#10b981"></span>ChatGPT</span>
+    <span class="card-cat">SEO</span>
+  </div>
+  <div class="card-title">20 Low-Competition Blog Topics</div>
+  <div class="card-preview">I run a blog about [niche]. My target audience is [describe]. Generate 20 specific blog post ideas that answer real search queries, are specific enough to rank without massive domain authority, and can be covered thoroughly in 1500 words. For each idea include: the likely search intent, estimated competition level as easy, medium, or hard, and a one-line hook for the intro.</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">SEO</span><span class="ctag">Content</span></div>
+    <button class="card-view-btn" onclick="event.stopPropagation();openModal('cg6')">View &#x2192;</button>
+  </div>
+</div><div class="prompt-card" onclick="openModal('cg7')">
+  <div class="card-meta">
+    <span class="card-tool"><span class="tool-pip" style="background:#10b981"></span>ChatGPT</span>
+    <span class="card-cat">Analysis</span>
+  </div>
+  <div class="card-title">Analyze Data and Extract Insights</div>
+  <div class="card-preview">Analyze this data: [paste your data]. Tell me: 1) The three most important signals in this data, 2) What I should be concerned about, 3) What is performing better than expected, 4) The single highest-impact action I should take based on this, 5) What data I am missing that would make this analysis clearer.</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Data</span><span class="ctag">Analysis</span></div>
+    <button class="card-view-btn" onclick="event.stopPropagation();openModal('cg7')">View &#x2192;</button>
+  </div>
+</div><div class="prompt-card" onclick="openModal('cg8')">
+  <div class="card-meta">
+    <span class="card-tool"><span class="tool-pip" style="background:#10b981"></span>ChatGPT</span>
+    <span class="card-cat">Productivity</span>
+  </div>
+  <div class="card-title">Build a Personal Productivity System</div>
+  <div class="card-preview">Design a personalized productivity system for my situation. Context: I work as [job type], I have [X hours per day] for focused work, and my biggest struggle is [problem]. Deliverables: a daily schedule template, a weekly review process, a task prioritization framework, and three specific habits to build in order. Base it on proven systems but make it realistic for my situation.</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Productivity</span><span class="ctag">Systems</span></div>
+    <button class="card-view-btn" onclick="event.stopPropagation();openModal('cg8')">View &#x2192;</button>
+  </div>
+</div><div class="prompt-card" onclick="openModal('cg9')">
+  <div class="card-meta">
+    <span class="card-tool"><span class="tool-pip" style="background:#10b981"></span>ChatGPT</span>
+    <span class="card-cat">Sales</span>
+  </div>
+  <div class="card-title">Handle Any Sales Objection</div>
+  <div class="card-preview">I am in sales and I keep getting this objection: [describe the objection]. Write three different responses I can use depending on the situation. Response 1: empathetic and exploratory to understand the real concern. Response 2: direct and confident to reframe the objection as a non-issue. Response 3: uses social proof or a case study to dissolve the objection. Keep each under 75 words.</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Sales</span><span class="ctag">Scripts</span></div>
+    <button class="card-view-btn" onclick="event.stopPropagation();openModal('cg9')">View &#x2192;</button>
+  </div>
+</div><div class="prompt-card" onclick="openModal('cg10')">
+  <div class="card-meta">
+    <span class="card-tool"><span class="tool-pip" style="background:#10b981"></span>ChatGPT</span>
+    <span class="card-cat">Hiring</span>
+  </div>
+  <div class="card-title">Write a Job Description That Attracts A-Players</div>
+  <div class="card-preview">Write a job description for a [job title] role at [company type]. The ideal candidate has [key skills and experience]. Do not write a generic list of requirements. Instead write it like a pitch to someone who already has options. Include: what makes this role interesting, what the person will actually own and build, what success looks like in the first 90 days, and the team culture honestly described. No corporate jargon.</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">HR</span><span class="ctag">Hiring</span></div>
+    <button class="card-view-btn" onclick="event.stopPropagation();openModal('cg10')">View &#x2192;</button>
+  </div>
+</div><div class="prompt-card" onclick="openModal('cg11')">
+  <div class="card-meta">
+    <span class="card-tool"><span class="tool-pip" style="background:#10b981"></span>ChatGPT</span>
+    <span class="card-cat">Finance</span>
+  </div>
+  <div class="card-title">Personal Budget Audit</div>
+  <div class="card-preview">Act as a personal finance advisor. Review my current financial situation: monthly income is [amount], monthly expenses are [list categories and amounts], current savings rate is [percentage], and my goal is [financial goal]. Give me: 1) Three expenses to cut or reduce immediately with specific reasoning, 2) The fastest path to my stated goal given my current numbers, 3) One financial habit to build that will compound over time, 4) What I am getting wrong about my approach.</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Finance</span><span class="ctag">Personal</span></div>
+    <button class="card-view-btn" onclick="event.stopPropagation();openModal('cg11')">View &#x2192;</button>
+  </div>
+</div><div class="prompt-card" onclick="openModal('cg12')">
+  <div class="card-meta">
+    <span class="card-tool"><span class="tool-pip" style="background:#10b981"></span>ChatGPT</span>
+    <span class="card-cat">Negotiation</span>
+  </div>
+  <div class="card-title">Negotiate a Higher Salary</div>
+  <div class="card-preview">Help me negotiate a higher salary for [job title] at [company type]. My current offer is [amount]. Market rate for this role in [location] based on my research is [range]. My strongest leverage points are [list your skills and experience]. Write me: 1) An opening statement for the negotiation conversation, 2) A response if they say the budget is fixed, 3) A counter if they come back with a small increase, 4) Alternative asks if salary truly cannot move.</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Career</span><span class="ctag">Negotiation</span></div>
+    <button class="card-view-btn" onclick="event.stopPropagation();openModal('cg12')">View &#x2192;</button>
+  </div>
+</div><div class="prompt-card" onclick="openModal('cg13')">
+  <div class="card-meta">
+    <span class="card-tool"><span class="tool-pip" style="background:#10b981"></span>ChatGPT</span>
+    <span class="card-cat">Research</span>
+  </div>
+  <div class="card-title">Explain Any Topic Like an Expert</div>
+  <div class="card-preview">I need to understand [topic] well enough to have an intelligent conversation about it. I currently know [your current level of knowledge]. Give me: 1) The core idea in one plain-English sentence, 2) The five things an expert would consider foundational knowledge, 3) The most common misconception non-experts have, 4) One surprising or counterintuitive fact about this topic, 5) The two or three people or resources considered most authoritative in this space.</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Research</span><span class="ctag">Learning</span></div>
+    <button class="card-view-btn" onclick="event.stopPropagation();openModal('cg13')">View &#x2192;</button>
+  </div>
+</div><div class="prompt-card" onclick="openModal('cg14')">
+  <div class="card-meta">
+    <span class="card-tool"><span class="tool-pip" style="background:#10b981"></span>ChatGPT</span>
+    <span class="card-cat">Email</span>
+  </div>
+  <div class="card-title">Follow-Up Email After No Response</div>
+  <div class="card-preview">Write a follow-up email to [name] at [company] who has not responded to my previous message about [topic]. Context: I sent the first email [X days] ago. I do not want to be annoying or pushy. Write three versions: Version 1 adds genuine new value they would care about. Version 2 is a short and direct check-in. Version 3 is a polite breakup email that leaves the door open. All under 100 words each.</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Email</span><span class="ctag">Sales</span></div>
+    <button class="card-view-btn" onclick="event.stopPropagation();openModal('cg14')">View &#x2192;</button>
+  </div>
+</div><div class="prompt-card" onclick="openModal('cg15')">
+  <div class="card-meta">
+    <span class="card-tool"><span class="tool-pip" style="background:#10b981"></span>ChatGPT</span>
+    <span class="card-cat">Branding</span>
+  </div>
+  <div class="card-title">Write Your Brand Story</div>
+  <div class="card-preview">Write a brand story for [company or personal brand]. Key facts: founded by [founder description], exists to solve [problem], serves [target audience], and the origin story is [brief description]. Write it in first person, under 250 words, in a conversational tone. It should cover why we started, who we are building for, what we believe, and why that matters. Avoid cliches about passion and disruption.</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Branding</span><span class="ctag">Copy</span></div>
+    <button class="card-view-btn" onclick="event.stopPropagation();openModal('cg15')">View &#x2192;</button>
+  </div>
+</div><div class="prompt-card" onclick="openModal('cl1')">
+  <div class="card-meta">
+    <span class="card-tool"><span class="tool-pip" style="background:#9b6dff"></span>Claude</span>
+    <span class="card-cat">Writing</span>
+  </div>
+  <div class="card-title">Write a Blog Post That Ranks</div>
+  <div class="card-preview">Write a 1500-word SEO blog post about [topic] targeting the primary keyword [keyword]. Structure: an opening hook that is not a question, H2 subheadings every 300 words, a FAQ section at the end with three questions, and a conclusion with a clear CTA. Tone: conversational but authoritative. Do not use listicles as the main format. Do not use phrases like delve, in conclusion, or certainly. Write like a knowledgeable human, not an AI assistant.</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">SEO</span><span class="ctag">Blog</span></div>
+    <button class="card-view-btn" onclick="event.stopPropagation();openModal('cl1')">View &#x2192;</button>
+  </div>
+</div><div class="prompt-card" onclick="openModal('cl2')">
+  <div class="card-meta">
+    <span class="card-tool"><span class="tool-pip" style="background:#9b6dff"></span>Claude</span>
+    <span class="card-cat">Code Review</span>
+  </div>
+  <div class="card-title">Debug and Review My Code</div>
+  <div class="card-preview">You are a senior software engineer conducting a code review. Review this code: [paste your code]. Provide: 1) All bugs and errors with line references, 2) Edge cases that would break this, 3) Performance or readability inefficiencies, 4) Any security vulnerabilities, 5) A corrected and refactored version of the code. For each change explain the reasoning in plain language.</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Coding</span><span class="ctag">Debug</span></div>
+    <button class="card-view-btn" onclick="event.stopPropagation();openModal('cl2')">View &#x2192;</button>
+  </div>
+</div><div class="prompt-card" onclick="openModal('cl3')">
+  <div class="card-meta">
+    <span class="card-tool"><span class="tool-pip" style="background:#9b6dff"></span>Claude</span>
+    <span class="card-cat">Research</span>
+  </div>
+  <div class="card-title">Summarize Any Document</div>
+  <div class="card-preview">Summarize the following document: [paste document]. Provide: 1) The single sentence that captures the entire document's purpose, 2) The five most important insights or arguments, 3) What the author wants the reader to believe or do after reading this, 4) What I should do differently based on this, 5) Any factual claims that should be independently verified. Document: [paste here]</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Summary</span><span class="ctag">Research</span></div>
+    <button class="card-view-btn" onclick="event.stopPropagation();openModal('cl3')">View &#x2192;</button>
+  </div>
+</div></div>
+  <div style="text-align:center;margin-top:28px;display:none;" id="showMoreWrap">
+    <button class="btn btn-ghost" id="showMoreBtn" onclick="showMore()">Load More</button>
+  </div>
+</div>
+<div class="bottom-grid">
+  <div class="bottom-col">
+    <div class="col-title">Most Copied</div>
+    <div id="hotList"><div class="hot-item" onclick="openModal('cg1')"><span class="hot-num">01</span><div class="hot-info"><div class="hot-title">Cold Email That Gets Replies</div><div class="hot-tool" style="color:#10b981">ChatGPT — Email</div></div></div><div class="hot-item" onclick="openModal('cg2')"><span class="hot-num">02</span><div class="hot-info"><div class="hot-title">Roast My Business Idea</div><div class="hot-tool" style="color:#10b981">ChatGPT — Business</div></div></div><div class="hot-item" onclick="openModal('cg3')"><span class="hot-num">03</span><div class="hot-info"><div class="hot-title">Viral Twitter Thread</div><div class="hot-tool" style="color:#10b981">ChatGPT — Social Media</div></div></div><div class="hot-item" onclick="openModal('cg4')"><span class="hot-num">04</span><div class="hot-info"><div class="hot-title">90-Day Marketing Strategy</div><div class="hot-tool" style="color:#10b981">ChatGPT — Marketing</div></div></div><div class="hot-item" onclick="openModal('cg5')"><span class="hot-num">05</span><div class="hot-info"><div class="hot-title">Product Description in 3 Formats</div><div class="hot-tool" style="color:#10b981">ChatGPT — Ecommerce</div></div></div><div class="hot-item" onclick="openModal('cg6')"><span class="hot-num">06</span><div class="hot-info"><div class="hot-title">20 Low-Competition Blog Topics</div><div class="hot-tool" style="color:#10b981">ChatGPT — SEO</div></div></div><div class="hot-item" onclick="openModal('cg7')"><span class="hot-num">07</span><div class="hot-info"><div class="hot-title">Analyze Data and Extract Insights</div><div class="hot-tool" style="color:#10b981">ChatGPT — Analysis</div></div></div><div class="hot-item" onclick="openModal('cg8')"><span class="hot-num">08</span><div class="hot-info"><div class="hot-title">Build a Personal Productivity System</div><div class="hot-tool" style="color:#10b981">ChatGPT — Productivity</div></div></div><div class="hot-item" onclick="openModal('cg9')"><span class="hot-num">09</span><div class="hot-info"><div class="hot-title">Handle Any Sales Objection</div><div class="hot-tool" style="color:#10b981">ChatGPT — Sales</div></div></div><div class="hot-item" onclick="openModal('cg10')"><span class="hot-num">010</span><div class="hot-info"><div class="hot-title">Write a Job Description That Attracts A-Players</div><div class="hot-tool" style="color:#10b981">ChatGPT — Hiring</div></div></div></div>
+  </div>
+  <div class="bottom-col">
+    <div class="col-title">Prompt Packs</div>
+    <div class="pack-item"><div><div class="pack-name">Sales &amp; Outreach Pack</div><div class="pack-desc">Cold emails, follow-ups, objection handling, pitch decks.</div></div><div class="pack-meta">8 prompts</div></div>
+    <div class="pack-item"><div><div class="pack-name">Brand Identity Pack</div><div class="pack-desc">Logo concepts, product photography, brand mockups, packaging.</div></div><div class="pack-meta">6 prompts</div></div>
+    <div class="pack-item"><div><div class="pack-name">Content Creator Pack</div><div class="pack-desc">Blog posts, newsletters, social media, YouTube scripts.</div></div><div class="pack-meta">10 prompts</div></div>
+    <div class="pack-item"><div><div class="pack-name">Code Review Pack</div><div class="pack-desc">Debugging, performance, security audits, unit tests.</div></div><div class="pack-meta">8 prompts</div></div>
+    <div class="pack-item"><div><div class="pack-name">Study &amp; Research Pack</div><div class="pack-desc">Flashcards, essay planning, topic deep-dives, quizzing.</div></div><div class="pack-meta">8 prompts</div></div>
+  </div>
+</div>
+<div class="submit-section" id="submit">
+  <div class="submit-left">
+    <div class="submit-kicker">Community Submissions</div>
+    <h2 class="submit-h2">Share Your<br>Best Prompts.</h2>
+    <p class="submit-p">Got a prompt that consistently delivers? Submit it and help thousands of people get better results from AI.</p>
+    <div class="perk-list">
+      <div class="perk"><div class="perk-dot"></div>Get credited by name on your prompt</div>
+      <div class="perk"><div class="perk-dot"></div>Reach thousands of monthly readers</div>
+      <div class="perk"><div class="perk-dot"></div>Reviewed within 48 hours</div>
+      <div class="perk"><div class="perk-dot"></div>Optional link back to your site or profile</div>
+    </div>
+  </div>
+  <div class="submit-right">
+    <div id="submitForm">
+      <div class="form-grid2">
+        <div class="form-row"><label class="form-label">Your Name *</label><input type="text" class="form-input" id="sName" placeholder="e.g. Sanjay K."/></div>
+        <div class="form-row"><label class="form-label">Website / X (optional)</label><input type="text" class="form-input" id="sLink" placeholder="x.com/handle"/></div>
+      </div>
+      <div class="form-row"><label class="form-label">Prompt Title *</label><input type="text" class="form-input" id="sTitle" placeholder="e.g. Write a Converting Cold Email"/></div>
+      <div class="form-grid2">
+        <div class="form-row"><label class="form-label">AI Tool *</label>
+          <select class="form-select" id="sTool"><option value="">Select...</option><option>ChatGPT</option><option>Claude</option><option>Midjourney</option><option>Gemini</option><option>Other</option></select>
+        </div>
+        <div class="form-row"><label class="form-label">Category *</label>
+          <select class="form-select" id="sCat"><option value="">Select...</option><option>Business</option><option>Writing</option><option>Coding</option><option>Design</option><option>Study</option><option>Social Media</option><option>Other</option></select>
+        </div>
+      </div>
+      <div class="form-row"><label class="form-label">The Prompt *</label><textarea class="form-textarea" id="sPrompt" placeholder="Paste your prompt here. Use [brackets] for variables..."></textarea></div>
+      <div class="form-row"><label class="form-label">Why does it work? (optional)</label><textarea class="form-textarea" style="min-height:80px;" id="sTip" placeholder="What makes this prompt effective..."></textarea></div>
+      <button class="btn btn-accent" style="width:100%;padding:12px;" onclick="doSubmit()">Submit Prompt</button>
+      <p class="form-note">Reviewed within 48 hours. You will be credited by name if published.</p>
+    </div>
+    <div class="submit-success" id="submitSuccess"><h3>Submitted.</h3><p>We will review your prompt within 48 hours. If approved, it goes live with your name credited.</p><button class="btn btn-ghost" style="margin-top:12px;" onclick="location.reload()">Back to Library</button></div>
+  </div>
+</div>
+<div class="newsletter-bar" id="newsletter">
+  <div class="nl-text"><h3>Weekly Prompt Drops</h3><p>New prompts every week. No spam.</p></div>
+  <div class="nl-form"><input type="email" placeholder="your@email.com"/><button>Subscribe</button></div>
+</div>
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a class="footer-brand-name" href="categories/../index.html">PromptBlud<span style="color:var(--accent)">.</span></a>
+      <p>A community-built library of tested AI prompts. Free forever.</p>
+    </div>
+    <div class="footer-col"><h4>By Tool</h4><ul>
+      <li><a href="categories/chatgpt-prompts.html">ChatGPT</a></li>
+      <li><a href="categories/claude-prompts.html">Claude</a></li>
+      <li><a href="categories/midjourney-prompts.html">Midjourney</a></li>
+      <li><a href="categories/gemini-prompts.html">Gemini</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>By Use Case</h4><ul>
+      <li><a href="categories/business-prompts.html">Business</a></li>
+      <li><a href="categories/writing-prompts.html">Writing</a></li>
+      <li><a href="categories/coding-prompts.html">Coding</a></li>
+      <li><a href="categories/study-prompts.html">Study</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Site</h4><ul>
+      <li><a href="categories/../submit/index.html" >Submit a Prompt</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Privacy Policy</a></li>
+    </ul></div>
+  </div>
+  <div class="footer-bottom"><span>&copy; 2026 PromptBlud</span><span>Built by the community</span></div>
+</footer>
+
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-meta">
+          <span class="card-tool"><span class="tool-pip" id="mToolPip"></span><span id="mToolName"></span></span>
+          <span class="card-cat" id="mCat"></span>
+        </div>
+        <div class="modal-title" id="mTitle"></div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">&#x2715;</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-prompt-box" id="mPrompt"></div>
+    </div>
+    <div class="modal-footer">
+      <div class="credit-line" id="mCredit"></div>
+      <button class="copy-full-btn" id="copyBtn" onclick="copyFull()">Copy Prompt</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var PROMPTS=[{"id": "cg1", "tool": "ChatGPT", "cat": "Email", "title": "Cold Email That Gets Replies", "tags": ["Email", "Sales"], "credit": "PromptBlud Team", "text": "Write a cold email to [name] at [company]. They are a [job title] in the [industry] industry. My product is [product description] and the key benefit for them is [specific benefit]. Requirements: under 150 words, conversational tone, zero buzzwords, subject line that creates curiosity without clickbait, end with a specific low-friction CTA such as a 15-minute call."}, {"id": "cg2", "tool": "ChatGPT", "cat": "Business", "title": "Roast My Business Idea", "tags": ["Startup", "Strategy"], "credit": "PromptBlud Team", "text": "Act as a brutally honest startup investor who has seen thousands of pitches fail. Analyze my business idea: [describe your idea]. Give me: 1) The 3 biggest structural flaws, 2) The most likely reason it fails within 12 months, 3) What a smarter version of this idea looks like, 4) The single question I have not asked that will determine everything. Be direct. Do not soften the feedback."}, {"id": "cg3", "tool": "ChatGPT", "cat": "Social Media", "title": "Viral Twitter Thread", "tags": ["Twitter", "Content"], "credit": "PromptBlud Team", "text": "Write a Twitter thread about [topic] optimized for engagement. Structure: Tweet 1 is a bold hook under 280 characters, no question as the opener. Tweets 2 through 8 each deliver one specific insight, tip, or fact with concrete examples. Tweet 9 summarizes the key takeaway. Tweet 10 is a follow CTA. Use numbers and line breaks. No filler words."}, {"id": "cg4", "tool": "ChatGPT", "cat": "Marketing", "title": "90-Day Marketing Strategy", "tags": ["Marketing", "Strategy"], "credit": "PromptBlud Team", "text": "Create a 90-day marketing strategy for [business name] with a total budget of [amount]. Deliverables: two to three audience personas with demographics and pain points, top three channels with rationale for each, content themes per channel, key metrics to track weekly, a week-by-week action plan for the first month, and realistic targets. Give specific tactics, not just frameworks."}, {"id": "cg5", "tool": "ChatGPT", "cat": "Ecommerce", "title": "Product Description in 3 Formats", "tags": ["Copy", "Ecommerce"], "credit": "PromptBlud Team", "text": "Write three product descriptions for [product name]. Key features: [list features]. Target customer: [describe]. Price point: [price]. Version 1: 50 words for marketplace listings. Version 2: 150 words for a product page. Version 3: 300 words in storytelling format. All three should lead with benefits not features and make the reader feel something."}, {"id": "cg6", "tool": "ChatGPT", "cat": "SEO", "title": "20 Low-Competition Blog Topics", "tags": ["SEO", "Content"], "credit": "PromptBlud Team", "text": "I run a blog about [niche]. My target audience is [describe]. Generate 20 specific blog post ideas that answer real search queries, are specific enough to rank without massive domain authority, and can be covered thoroughly in 1500 words. For each idea include: the likely search intent, estimated competition level as easy, medium, or hard, and a one-line hook for the intro."}, {"id": "cg7", "tool": "ChatGPT", "cat": "Analysis", "title": "Analyze Data and Extract Insights", "tags": ["Data", "Analysis"], "credit": "PromptBlud Team", "text": "Analyze this data: [paste your data]. Tell me: 1) The three most important signals in this data, 2) What I should be concerned about, 3) What is performing better than expected, 4) The single highest-impact action I should take based on this, 5) What data I am missing that would make this analysis clearer."}, {"id": "cg8", "tool": "ChatGPT", "cat": "Productivity", "title": "Build a Personal Productivity System", "tags": ["Productivity", "Systems"], "credit": "PromptBlud Team", "text": "Design a personalized productivity system for my situation. Context: I work as [job type], I have [X hours per day] for focused work, and my biggest struggle is [problem]. Deliverables: a daily schedule template, a weekly review process, a task prioritization framework, and three specific habits to build in order. Base it on proven systems but make it realistic for my situation."}, {"id": "cg9", "tool": "ChatGPT", "cat": "Sales", "title": "Handle Any Sales Objection", "tags": ["Sales", "Scripts"], "credit": "Community", "text": "I am in sales and I keep getting this objection: [describe the objection]. Write three different responses I can use depending on the situation. Response 1: empathetic and exploratory to understand the real concern. Response 2: direct and confident to reframe the objection as a non-issue. Response 3: uses social proof or a case study to dissolve the objection. Keep each under 75 words."}, {"id": "cg10", "tool": "ChatGPT", "cat": "Hiring", "title": "Write a Job Description That Attracts A-Players", "tags": ["HR", "Hiring"], "credit": "Community", "text": "Write a job description for a [job title] role at [company type]. The ideal candidate has [key skills and experience]. Do not write a generic list of requirements. Instead write it like a pitch to someone who already has options. Include: what makes this role interesting, what the person will actually own and build, what success looks like in the first 90 days, and the team culture honestly described. No corporate jargon."}, {"id": "cg11", "tool": "ChatGPT", "cat": "Finance", "title": "Personal Budget Audit", "tags": ["Finance", "Personal"], "credit": "Community", "text": "Act as a personal finance advisor. Review my current financial situation: monthly income is [amount], monthly expenses are [list categories and amounts], current savings rate is [percentage], and my goal is [financial goal]. Give me: 1) Three expenses to cut or reduce immediately with specific reasoning, 2) The fastest path to my stated goal given my current numbers, 3) One financial habit to build that will compound over time, 4) What I am getting wrong about my approach."}, {"id": "cg12", "tool": "ChatGPT", "cat": "Negotiation", "title": "Negotiate a Higher Salary", "tags": ["Career", "Negotiation"], "credit": "Community", "text": "Help me negotiate a higher salary for [job title] at [company type]. My current offer is [amount]. Market rate for this role in [location] based on my research is [range]. My strongest leverage points are [list your skills and experience]. Write me: 1) An opening statement for the negotiation conversation, 2) A response if they say the budget is fixed, 3) A counter if they come back with a small increase, 4) Alternative asks if salary truly cannot move."}, {"id": "cg13", "tool": "ChatGPT", "cat": "Research", "title": "Explain Any Topic Like an Expert", "tags": ["Research", "Learning"], "credit": "Community", "text": "I need to understand [topic] well enough to have an intelligent conversation about it. I currently know [your current level of knowledge]. Give me: 1) The core idea in one plain-English sentence, 2) The five things an expert would consider foundational knowledge, 3) The most common misconception non-experts have, 4) One surprising or counterintuitive fact about this topic, 5) The two or three people or resources considered most authoritative in this space."}, {"id": "cg14", "tool": "ChatGPT", "cat": "Email", "title": "Follow-Up Email After No Response", "tags": ["Email", "Sales"], "credit": "Community", "text": "Write a follow-up email to [name] at [company] who has not responded to my previous message about [topic]. Context: I sent the first email [X days] ago. I do not want to be annoying or pushy. Write three versions: Version 1 adds genuine new value they would care about. Version 2 is a short and direct check-in. Version 3 is a polite breakup email that leaves the door open. All under 100 words each."}, {"id": "cg15", "tool": "ChatGPT", "cat": "Branding", "title": "Write Your Brand Story", "tags": ["Branding", "Copy"], "credit": "Community", "text": "Write a brand story for [company or personal brand]. Key facts: founded by [founder description], exists to solve [problem], serves [target audience], and the origin story is [brief description]. Write it in first person, under 250 words, in a conversational tone. It should cover why we started, who we are building for, what we believe, and why that matters. Avoid cliches about passion and disruption."}, {"id": "cl1", "tool": "Claude", "cat": "Writing", "title": "Write a Blog Post That Ranks", "tags": ["SEO", "Blog"], "credit": "PromptBlud Team", "text": "Write a 1500-word SEO blog post about [topic] targeting the primary keyword [keyword]. Structure: an opening hook that is not a question, H2 subheadings every 300 words, a FAQ section at the end with three questions, and a conclusion with a clear CTA. Tone: conversational but authoritative. Do not use listicles as the main format. Do not use phrases like delve, in conclusion, or certainly. Write like a knowledgeable human, not an AI assistant."}, {"id": "cl2", "tool": "Claude", "cat": "Code Review", "title": "Debug and Review My Code", "tags": ["Coding", "Debug"], "credit": "PromptBlud Team", "text": "You are a senior software engineer conducting a code review. Review this code: [paste your code]. Provide: 1) All bugs and errors with line references, 2) Edge cases that would break this, 3) Performance or readability inefficiencies, 4) Any security vulnerabilities, 5) A corrected and refactored version of the code. For each change explain the reasoning in plain language."}, {"id": "cl3", "tool": "Claude", "cat": "Research", "title": "Summarize Any Document", "tags": ["Summary", "Research"], "credit": "PromptBlud Team", "text": "Summarize the following document: [paste document]. Provide: 1) The single sentence that captures the entire document's purpose, 2) The five most important insights or arguments, 3) What the author wants the reader to believe or do after reading this, 4) What I should do differently based on this, 5) Any factual claims that should be independently verified. Document: [paste here]"}, {"id": "cl4", "tool": "Claude", "cat": "Learning", "title": "Learn Anything in 20% of the Time", "tags": ["Learning", "Efficiency"], "credit": "PromptBlud Team", "text": "I want to learn [subject or skill]. I have [X hours per week] available for [X weeks]. My current level is [beginner or intermediate]. Create a structured learning plan with: the 20 percent of concepts that deliver 80 percent of practical understanding, a week-by-week schedule, recommended free resources for each phase, and one practical project to build at the end to solidify everything. Be specific about what to study each week."}, {"id": "cl5", "tool": "Claude", "cat": "Editing", "title": "Rewrite This to Sound Human", "tags": ["Editing", "Writing"], "credit": "PromptBlud Team", "text": "Rewrite the following text so it sounds completely human-written. Remove: passive voice, cliches, AI-typical phrases such as delve, certainly, moreover, and in conclusion, and overly formal language. Replace with: active voice, natural sentence rhythm, varied sentence lengths, and genuine personality. Keep all the original information and meaning. Show me the before and after and briefly explain the key changes. Original text: [paste here]"}, {"id": "cl6", "tool": "Claude", "cat": "Strategy", "title": "Build a Business Strategy", "tags": ["Strategy", "Business"], "credit": "PromptBlud Team", "text": "Act as a strategy consultant. Build a business strategy for [company or idea] operating in [market]. Include: a situation analysis covering internal strengths and external threats, three strategic options with the pros and cons of each, your recommended approach with clear reasoning, a 90-day implementation roadmap, and five KPIs to measure success. Be direct. Flag assumptions clearly."}, {"id": "cl7", "tool": "Claude", "cat": "Research", "title": "Deep Research on Any Topic", "tags": ["Research", "Analysis"], "credit": "PromptBlud Team", "text": "Research the topic of [topic] and give me a comprehensive briefing. Include: a 500-word overview covering the most important things to understand, the most significant recent developments, the main debates or disagreements among experts, the two or three most credible sources or authorities in this space, and the three most surprising or counterintuitive findings you can identify. Cite reasoning for your claims."}, {"id": "cl8", "tool": "Claude", "cat": "Writing", "title": "Generate 20 Unconventional Ideas", "tags": ["Creativity", "Ideation"], "credit": "PromptBlud Team", "text": "Generate 20 unconventional ideas for [problem or goal]. Rules: exclude the first ten things that come to mind, at least five ideas must be genuinely counterintuitive or surprising, every idea must be actionable not abstract. For each idea: one sentence describing what it is, and one sentence explaining why it might work. I want ideas that make me think I would not have come up with that on my own."}, {"id": "cl9", "tool": "Claude", "cat": "Writing", "title": "Write a Compelling Cover Letter", "tags": ["Career", "Writing"], "credit": "Community", "text": "Write a cover letter for a [job title] position at [company]. My background: [brief description of relevant experience]. The key requirements of the role are: [list three to five requirements]. Do not use a generic template. Write it as a specific, confident case for why I am the right person for this exact role. Lead with something interesting, not with I am writing to apply. Under 300 words. No cliches."}, {"id": "cl10", "tool": "Claude", "cat": "Analysis", "title": "Critique My Work Honestly", "tags": ["Feedback", "Analysis"], "credit": "Community", "text": "Give me honest, direct feedback on this work: [paste your work]. I want rigorous critique, not encouragement. Tell me: 1) The three biggest weaknesses and why they matter, 2) Anything that is unclear, unconvincing, or missing, 3) What an expert in this area would say about it, 4) A specific list of changes that would make this significantly better. Do not soften the feedback."}, {"id": "cl11", "tool": "Claude", "cat": "Writing", "title": "Write a Persuasive Essay", "tags": ["Writing", "Persuasion"], "credit": "Community", "text": "Write a persuasive essay arguing that [position or claim]. Length: [X words]. Audience: [describe who will read this]. Structure: a compelling opening that establishes the stakes, three to four well-supported arguments with evidence or reasoning for each, a steelman of the opposing view followed by a rebuttal, and a strong conclusion that calls for a specific belief or action. Avoid emotional manipulation. Win on logic and evidence."}, {"id": "cl12", "tool": "Claude", "cat": "Code", "title": "Architect a New Feature", "tags": ["Coding", "Architecture"], "credit": "Community", "text": "I need to build [feature description] into an existing [type of application]. Current tech stack: [list technologies]. Constraints: [describe any limitations]. Walk me through: 1) The recommended technical approach with alternatives considered, 2) The data model changes required, 3) The API endpoints or functions needed, 4) Potential failure points and how to handle them, 5) A rough estimate of complexity and implementation order."}, {"id": "mj1", "tool": "Midjourney", "cat": "Logo", "title": "Minimalist Logo Mark", "tags": ["Logo", "Branding"], "credit": "PromptBlud Team", "text": "Minimalist logo mark for a [industry] company, geometric abstract symbol, single color on white background, vector style, professional, scalable, no text, no gradients, negative space concept, flat design --ar 1:1 --style raw --v 7"}, {"id": "mj2", "tool": "Midjourney", "cat": "Photography", "title": "Cinematic Portrait", "tags": ["Portrait", "Photography"], "credit": "PromptBlud Team", "text": "Cinematic portrait photograph, [subject description], golden hour backlight with rim lighting, shot on Sony A7IV 85mm f/1.4 lens, shallow depth of field, warm film tones, editorial magazine quality, highly detailed --ar 4:5 --style raw --v 7"}, {"id": "mj3", "tool": "Midjourney", "cat": "Interior", "title": "Luxury Interior Design", "tags": ["Interior", "Architecture"], "credit": "PromptBlud Team", "text": "[Room type] interior design, [style: japandi, minimalist, or maximalist], morning light flooding through oversized windows, bespoke furniture, carefully considered material palette, professional architectural photography, wide angle lens, photorealistic --ar 16:9 --style raw --v 7"}, {"id": "mj4", "tool": "Midjourney", "cat": "Product", "title": "Commercial Product Photography", "tags": ["Product", "Commercial"], "credit": "PromptBlud Team", "text": "[Product name] product photography on pure white background, dramatic controlled studio lighting with soft directional shadows, ultra sharp, commercial quality, photorealistic, 8k --ar 1:1 --style raw --v 7"}, {"id": "mj5", "tool": "Midjourney", "cat": "Architecture", "title": "Architectural Concept Render", "tags": ["Architecture", "Design"], "credit": "PromptBlud Team", "text": "Architectural concept render, [building type], [design style: brutalist, biophilic, or parametric], dramatic evening lighting, high detail materials, photorealistic architectural visualization, professional render --ar 16:9 --style raw --v 7"}, {"id": "mj6", "tool": "Midjourney", "cat": "Illustration", "title": "Editorial Illustration", "tags": ["Illustration", "Editorial"], "credit": "Community", "text": "Editorial illustration for [concept or theme], flat graphic design, bold geometric composition, limited three-color palette of [specify colors], New Yorker magazine aesthetic, sophisticated and thought-provoking --ar 4:3 --style raw --v 7"}, {"id": "mj7", "tool": "Midjourney", "cat": "Typography", "title": "Typographic Poster", "tags": ["Typography", "Poster"], "credit": "Community", "text": "Typographic poster design, [quote or phrase], bold experimental typography, dark background with high contrast, contemporary graphic design, [specify color accent], clean composition --ar 2:3 --style raw --v 7"}, {"id": "mj8", "tool": "Midjourney", "cat": "Fashion", "title": "Fashion Editorial", "tags": ["Fashion", "Photography"], "credit": "Community", "text": "High fashion editorial photograph, [clothing or style description], avant-garde styling, dramatic single-source directional lighting, Vogue magazine aesthetic, highly detailed fabric texture, professional studio photography --ar 2:3 --style raw --v 7"}, {"id": "mj9", "tool": "Midjourney", "cat": "Food", "title": "Food Photography", "tags": ["Food", "Commercial"], "credit": "Community", "text": "[Dish name] food photography, styled on [surface description], moody side lighting with natural shadows, shallow depth of field, editorial food styling, garnished and detailed, shot on Canon 5D 100mm macro lens --ar 4:5 --style raw --v 7"}, {"id": "mj10", "tool": "Midjourney", "cat": "UI Design", "title": "App UI Screen", "tags": ["UI", "Design"], "credit": "Community", "text": "Mobile app UI design for [app type], dark mode interface, clean card-based layout, modern sans-serif typography, subtle gradient accents, professional app screenshot style, [primary color] accent color --ar 9:19 --style raw --v 7"}, {"id": "mj11", "tool": "Midjourney", "cat": "Branding", "title": "Brand Identity Mockup", "tags": ["Branding", "Mockup"], "credit": "Community", "text": "Brand identity mockup for [brand name or type], minimal stationery set including business card, letterhead and envelope, flat lay composition, clean white surface, professional photography style, high-end brand aesthetic --ar 16:9 --style raw --v 7"}, {"id": "mj12", "tool": "Midjourney", "cat": "Character", "title": "Character Design Sheet", "tags": ["Character", "Concept Art"], "credit": "Community", "text": "Character design concept art for [character description], three-quarter view pose, detailed costume and accessories, strong silhouette, professional character sheet style, clean line work, [art style: realistic, stylized, or painterly] --ar 2:3 --style raw --v 7"}, {"id": "mj13", "tool": "Midjourney", "cat": "Abstract", "title": "Abstract Artwork", "tags": ["Abstract", "Art"], "credit": "Community", "text": "Abstract artwork exploring [theme or emotion], [medium: oil painting, digital, or watercolor], dynamic composition, [color palette description], textural detail, gallery quality --ar 1:1 --style raw --v 7"}, {"id": "mj14", "tool": "Midjourney", "cat": "Landscape", "title": "Landscape Photography", "tags": ["Landscape", "Photography"], "credit": "PromptBlud Team", "text": "[Scene description], golden hour light with atmospheric haze, dramatic sky, shot on Phase One IQ4 camera, National Geographic quality, tack sharp foreground, 8k resolution --ar 3:2 --style raw --v 7"}, {"id": "mj15", "tool": "Midjourney", "cat": "Packaging", "title": "Product Packaging Design", "tags": ["Packaging", "Branding"], "credit": "Community", "text": "[Product type] packaging design for [brand style: luxury, organic, or minimal], [container type: box, bottle, or bag], clean label design, [color palette], product photography on white background, commercial quality render --ar 4:5 --style raw --v 7"}, {"id": "gm1", "tool": "Gemini", "cat": "Research", "title": "Research Any Topic with Citations", "tags": ["Research", "Facts"], "credit": "PromptBlud Team", "text": "Research the topic of [topic] and provide a comprehensive briefing. Include: a current overview of the state of this topic, the most significant developments in the last six months, key data points and statistics with sources, the range of expert opinion on this, and three highly credible sources I should read. Prioritize accuracy over completeness."}, {"id": "gm2", "tool": "Gemini", "cat": "Google Workspace", "title": "Summarize a Google Doc", "tags": ["Docs", "Productivity"], "credit": "PromptBlud Team", "text": "Summarize the following document from Google Docs: [paste content]. Provide: the central argument or purpose in one sentence, the five most important points, what the author wants the reader to do or believe, and three specific questions the document leaves unanswered. Keep the summary under 200 words."}, {"id": "gm3", "tool": "Gemini", "cat": "News", "title": "Current Events Briefing", "tags": ["News", "Research"], "credit": "PromptBlud Team", "text": "Give me a current briefing on [topic or industry]. Include: the three most significant recent developments, the overall direction or trend, any major disagreements between credible sources, what leading experts are currently saying, and what I should watch for in the next 30 to 90 days. Ground your answer in current information."}, {"id": "gm4", "tool": "Gemini", "cat": "Meetings", "title": "Meeting Transcript Summary", "tags": ["Meetings", "Productivity"], "credit": "PromptBlud Team", "text": "Summarize this meeting transcript: [paste transcript]. Extract: 1) All decisions made with who made them, 2) Every action item with the owner and deadline, 3) The three main topics discussed, 4) Any unresolved issues requiring follow-up, 5) A three-sentence executive summary suitable for people who were not in the meeting."}, {"id": "gm5", "tool": "Gemini", "cat": "Fact Checking", "title": "Fact-Check These Claims", "tags": ["Fact Check", "Accuracy"], "credit": "PromptBlud Team", "text": "Fact-check each of the following claims and rate them as accurate, partially accurate, or inaccurate: [list your claims]. For each one: state the rating, explain what the evidence shows, identify the strongest counterevidence if any, and recommend one credible source where I can verify this myself."}, {"id": "gm6", "tool": "Gemini", "cat": "Competitive Intelligence", "title": "Competitor Analysis", "tags": ["Research", "Strategy"], "credit": "Community", "text": "Research and analyze the competitive landscape for [product or market]. For each of the top five competitors provide: their core value proposition, their primary target customer, their pricing model if available, their apparent strengths and weaknesses, and how they position against each other. Conclude with the gaps in the market that none of them are currently filling well."}, {"id": "gm7", "tool": "Gemini", "cat": "Presentation", "title": "Build a Presentation Outline", "tags": ["Slides", "Presentation"], "credit": "Community", "text": "Create a detailed outline for a presentation on [topic] for [audience type]. The presentation should be [X minutes] long. Provide: a slide-by-slide structure with titles and three to four key points per slide, suggested data visualizations or examples for each section, speaker notes for the three most important slides, and an opening that hooks the audience in the first 30 seconds."}, {"id": "gm8", "tool": "Gemini", "cat": "Email", "title": "Summarize Email Thread", "tags": ["Email", "Productivity"], "credit": "Community", "text": "Summarize this email thread: [paste thread]. Tell me: 1) What the original issue or request was, 2) The current status or decision as of the latest message, 3) Any outstanding action items and who owns them, 4) Any tension or unresolved disagreement between parties, 5) What the next step should be."}, {"id": "gm9", "tool": "Gemini", "cat": "Research", "title": "Literature Review Summary", "tags": ["Research", "Academic"], "credit": "Community", "text": "Conduct a literature review summary on [topic]. Provide: the dominant theories or frameworks that experts agree on, the major areas of debate or disagreement, gaps in current research that represent open questions, three to five landmark papers or sources I should read, and a plain-language synthesis of what the research currently tells us about this topic."}, {"id": "gm10", "tool": "Gemini", "cat": "Data", "title": "Interpret Data or Statistics", "tags": ["Data", "Analysis"], "credit": "Community", "text": "Interpret the following data or statistics: [paste your data]. Tell me: 1) What the headline finding is in plain language, 2) What the data does and does not prove, 3) What context is needed to interpret these numbers correctly, 4) What further data would strengthen or challenge this interpretation, 5) How I should communicate this finding to a non-technical audience."}, {"id": "bz1", "tool": "ChatGPT", "cat": "Business", "title": "5-Part Email Sales Sequence", "tags": ["Sales", "Email"], "credit": "PromptBlud Team", "text": "Write a 5-email sales sequence for [product or service] targeting [audience]. Email 1 identifies and validates the pain point. Email 2 introduces the solution and its core benefit. Email 3 provides a case study or specific social proof. Email 4 directly addresses the most common objection. Email 5 is a final CTA with a reason to act now. Each email under 200 words with a subject line for each."}, {"id": "bz2", "tool": "ChatGPT", "cat": "Business", "title": "Ad Copy in 3 Angles", "tags": ["Ads", "Copy"], "credit": "PromptBlud Team", "text": "Write Facebook and Instagram ad copy for [product or service]. Target audience: [describe]. Write three complete ads, each testing a different angle. Ad 1 leads with the primary pain point. Ad 2 leads with aspiration and desired outcome. Ad 3 leads with social proof or credibility. For each provide: primary text under 125 characters, a headline under 40 characters, and a CTA button suggestion."}, {"id": "bz3", "tool": "Claude", "cat": "Business", "title": "Investor Pitch Narrative", "tags": ["Pitch", "Startup"], "credit": "PromptBlud Team", "text": "Write a compelling investor pitch narrative for [company]. Cover these elements in order: the problem and why it is significant, the solution and why it works, the market size with TAM SAM SOM, the business model and how money is made, traction to date, the team and why you are the right people, and the ask with how it will be used. Under 500 words. No filler. Every sentence must earn its place."}, {"id": "bz4", "tool": "ChatGPT", "cat": "Business", "title": "Landing Page Copy", "tags": ["Copy", "Conversion"], "credit": "PromptBlud Team", "text": "Write conversion-optimized copy for a landing page for [product or service]. Include: a headline that communicates the primary benefit in under 10 words, a subheadline that provides supporting context, three key benefit sections each with a heading and two to three sentences, a social proof section placeholder, three FAQ answers addressing the main objections, and two CTA button options."}, {"id": "bz5", "tool": "Claude", "cat": "Business", "title": "Competitive Positioning Statement", "tags": ["Strategy", "Branding"], "credit": "PromptBlud Team", "text": "Write a competitive positioning statement for [company or product]. Context: our primary competitors are [list], our target customer is [describe], and our core differentiator is [describe]. The positioning statement should: be specific enough that a competitor could not claim it, resonate immediately with our target customer, and give the sales team a clear story to tell. Write three versions and explain the strategic rationale behind each."}, {"id": "bz6", "tool": "ChatGPT", "cat": "Business", "title": "LinkedIn Connection Message", "tags": ["LinkedIn", "Outreach"], "credit": "Community", "text": "Write a LinkedIn connection request message to [name], who is a [job title] at [company]. My reason for connecting is [honest reason]. Keep it under 300 characters, conversational, specific to them, and with no pitch in the initial message. Write three variations from most casual to most professional."}, {"id": "bz7", "tool": "Claude", "cat": "Business", "title": "Standard Operating Procedure", "tags": ["Operations", "Process"], "credit": "Community", "text": "Write a standard operating procedure for [process or task]. Include: a one-sentence purpose statement, a list of who this applies to, a list of tools or resources required, numbered step-by-step instructions written clearly enough that a new employee could follow them without help, common mistakes to avoid, and what to do if something goes wrong. Write for clarity over length."}, {"id": "bz8", "tool": "ChatGPT", "cat": "Business", "title": "Customer Onboarding Email Sequence", "tags": ["Customer Success", "Email"], "credit": "Community", "text": "Write a 4-email onboarding sequence for new customers of [product or service]. Email 1 is sent immediately after purchase and sets expectations. Email 2 is sent on day 3 and drives the first key action. Email 3 is sent on day 7 and reinforces value with a quick win or tip. Email 4 is sent on day 14 and checks in while pointing toward advanced features. Each email should have a clear single purpose and CTA."}, {"id": "cd1", "tool": "ChatGPT", "cat": "Coding", "title": "Debug and Fix My Code", "tags": ["Debug", "Fix"], "credit": "PromptBlud Team", "text": "Debug this code: [paste code]. Language: [specify]. Provide: 1) A clear identification of every bug with the line reference and explanation of what is wrong, 2) The root cause of each issue, 3) The corrected version of the code, 4) A brief explanation of each fix so I understand what changed and why, 5) Any additional issues you notice that are not bugs but could cause problems."}, {"id": "cd2", "tool": "ChatGPT", "cat": "Coding", "title": "Optimize for Performance", "tags": ["Performance", "Optimization"], "credit": "PromptBlud Team", "text": "Optimize this code for performance: [paste code]. Identify: the biggest performance bottlenecks, any unnecessary computation or redundant operations, memory usage issues, and algorithmic improvements. For each optimization provide the improved code, the expected performance impact, and any trade-offs such as readability vs speed. Show before and after comparison."}, {"id": "cd3", "tool": "Claude", "cat": "Coding", "title": "System Architecture Design", "tags": ["Architecture", "Design"], "credit": "PromptBlud Team", "text": "Design a system architecture for [application description]. Requirements: [list functional requirements]. Scale: [expected user count and data volume]. Budget tier: [startup, mid-size, or enterprise]. Provide: a component diagram described in text, technology choices for each component with reasoning, database design approach, API structure overview, how you would handle authentication, and the top three architectural risks with mitigation strategies."}, {"id": "cd4", "tool": "Claude", "cat": "Coding", "title": "Senior Engineer Code Review", "tags": ["Review", "Quality"], "credit": "PromptBlud Team", "text": "Conduct a thorough code review of the following as if you are a senior engineer at a high-quality engineering organization: [paste code]. Evaluate: correctness and edge cases, performance and scalability, security considerations, code readability and naming, test coverage needs, and adherence to the relevant best practices for [language or framework]. Be specific and constructive. Provide line-level comments where relevant."}, {"id": "cd5", "tool": "Claude", "cat": "Coding", "title": "Security Vulnerability Audit", "tags": ["Security", "Audit"], "credit": "PromptBlud Team", "text": "Perform a security audit on this code: [paste code]. Check systematically for: SQL injection or NoSQL injection vulnerabilities, cross-site scripting possibilities, authentication and authorization weaknesses, sensitive data exposure in logs or responses, insecure dependencies, and any other OWASP Top 10 issues. For each vulnerability found: describe the risk, show the specific vulnerable code, and provide a fixed version with explanation."}, {"id": "cd6", "tool": "Claude", "cat": "Coding", "title": "Write Technical Documentation", "tags": ["Docs", "Communication"], "credit": "PromptBlud Team", "text": "Write technical documentation for: [describe the code, API, or feature]. Target audience: [junior developer, senior developer, or external API consumer]. Include: an overview of what this does and why it exists, installation or setup steps if applicable, all parameters or inputs with types and descriptions, return values or outputs, example usage with real code samples, common errors and how to handle them, and any important limitations or caveats."}, {"id": "cd7", "tool": "Claude", "cat": "Coding", "title": "Refactor This Code", "tags": ["Refactoring", "Clean Code"], "credit": "PromptBlud Team", "text": "Refactor this code to improve quality without changing functionality: [paste code]. Goals: improve readability through better naming and structure, reduce complexity and nesting, eliminate code duplication, apply relevant design patterns if appropriate, and improve testability. Show the refactored version and provide a summary of the changes made and the reasoning behind each significant decision."}, {"id": "cd8", "tool": "ChatGPT", "cat": "Coding", "title": "Write Unit Tests", "tags": ["Testing", "Quality"], "credit": "Community", "text": "Write comprehensive unit tests for this function or module: [paste code]. Testing framework: [specify, e.g. Jest, Pytest]. Cover: the happy path with expected inputs and outputs, all edge cases you can identify, error and exception handling, boundary conditions, and any state that needs to be mocked. Each test should have a clear descriptive name. Include a brief comment explaining why each test case matters."}, {"id": "cd9", "tool": "Claude", "cat": "Coding", "title": "Design a REST API", "tags": ["API", "Design"], "credit": "Community", "text": "Design a REST API for [application or feature description]. Provide: a list of all endpoints with their HTTP method, URL structure, request body, and response schema, the authentication approach, error response formats and status codes, pagination strategy for list endpoints, rate limiting approach, and any versioning strategy. Follow REST conventions and explain any deviations."}, {"id": "cd10", "tool": "ChatGPT", "cat": "Coding", "title": "Write and Optimize SQL Queries", "tags": ["SQL", "Database"], "credit": "Community", "text": "Help me with this SQL problem: [describe what you need or paste your current query]. Database: [MySQL, PostgreSQL, etc.]. Table structure: [describe or paste schema]. Either write the query from scratch or optimize the existing one. Provide: the working query, an explanation of the logic, any indexes that would improve performance, and alternative approaches if relevant. If the query is complex, break down each clause."}, {"id": "wr1", "tool": "Claude", "cat": "Writing", "title": "Three Opening Hooks", "tags": ["Writing", "Hooks"], "credit": "PromptBlud Team", "text": "Write three different opening paragraphs for a piece about [topic]. Version 1 opens with a specific surprising statistic. Version 2 opens with a brief scene or story that illustrates the core idea. Version 3 opens with a direct and provocative claim. Each should be under 100 words and leave the reader with no choice but to keep reading."}, {"id": "wr2", "tool": "ChatGPT", "cat": "Writing", "title": "10 Headline Variations", "tags": ["Headlines", "Copy"], "credit": "PromptBlud Team", "text": "Write 10 headline variations for this content: [describe your content or paste the draft]. Requirements: include at least two with specific numbers, two that create curiosity without clickbait, two that make a direct bold claim, two addressing a specific pain point, and two promising a concrete outcome. Grade each from 1 to 10 for likely click-through rate and explain the reasoning in one sentence each."}, {"id": "wr3", "tool": "Claude", "cat": "Writing", "title": "Professional Email for Any Situation", "tags": ["Email", "Communication"], "credit": "PromptBlud Team", "text": "Write a professional email for this situation: [describe the situation and context]. Desired tone: [formal, direct, or collaborative]. Goal of the email: [what you want to happen as a result]. Key points to include: [list them]. Constraints: under 200 words, a specific and informative subject line, and one clear next step as the CTA. Do not use filler openings like I hope this finds you well."}, {"id": "wr4", "tool": "Claude", "cat": "Writing", "title": "Cut This by 30 Percent", "tags": ["Editing", "Concision"], "credit": "PromptBlud Team", "text": "Edit the following text by cutting it by at least 30 percent without losing any of the key information. Rules: eliminate every redundant phrase, cut every sentence that does not add new information, replace wordy constructions with direct ones, and shorten or remove any examples that are not essential. Show me the edited version followed by a brief note on what was cut and why. Original: [paste here]"}, {"id": "wr5", "tool": "ChatGPT", "cat": "Writing", "title": "Short Story Opening Scene", "tags": ["Fiction", "Creative"], "credit": "PromptBlud Team", "text": "Write the opening scene of a short story with this premise: [describe]. Requirements: start in the middle of the action, establish the character and setting within the first three paragraphs, create a specific and immediate conflict or tension, use showing not telling throughout, and end the scene on a beat that makes it impossible not to read the next part. Around 400 words."}, {"id": "wr6", "tool": "Claude", "cat": "Writing", "title": "Keynote Speech Draft", "tags": ["Speech", "Presentation"], "credit": "PromptBlud Team", "text": "Write a [X]-minute keynote speech about [topic] for [audience]. Structure: an opening that does not begin with a self-introduction, a central thesis stated clearly within the first two minutes, three supporting points each anchored with a specific story or example, a transition that connects back to the opening, and a closing call to action or challenge. Write the full speech, not an outline. Aim for spoken language, not written language."}, {"id": "wr7", "tool": "Claude", "cat": "Writing", "title": "Weekly Newsletter Issue", "tags": ["Newsletter", "Content"], "credit": "Community", "text": "Write a complete weekly newsletter issue for [brand or topic]. Sections: 1) A personal opener in two to three sentences that is conversational and specific, 2) One main piece of insight, analysis, or story around 300 words, 3) Three curated recommendations with a one-sentence reason for each, 4) A single question to prompt replies from readers. Write in the voice of a smart, direct friend sharing something they genuinely found useful this week."}, {"id": "wr8", "tool": "ChatGPT", "cat": "Writing", "title": "Platform-Specific Content Repurpose", "tags": ["Social Media", "Content"], "credit": "Community", "text": "Take this content: [paste your article, video script, or post] and repurpose it for three different platforms. For LinkedIn: a professional insight post with a strong opening line, around 150 words. For Twitter: a 280-character punchy observation that stands alone. For Instagram: a caption with a hook first line, a concise message, and a closing question to drive comments. Maintain the core idea but adapt the tone and format for each platform."}, {"id": "st1", "tool": "Claude", "cat": "Study", "title": "Explain Like a Beginner", "tags": ["Learning", "Beginner"], "credit": "PromptBlud Team", "text": "Explain [complex topic] to someone with no background in this area. Use: a concrete real-world analogy to something most people already understand, a specific example that illustrates the core idea, a breakdown of the three to five foundational concepts in order of importance, the most common misconception beginners have, and a one-sentence summary that captures the essence. Define any technical terms you use."}, {"id": "st2", "tool": "Claude", "cat": "Study", "title": "Summarize Lecture or Textbook Content", "tags": ["Notes", "Study"], "credit": "PromptBlud Team", "text": "Summarize this academic content for study purposes: [paste content]. Provide: the central thesis or main argument in one sentence, the five key concepts I must understand, how these concepts relate to each other, three exam-style questions this content is likely to generate, and a distinction between what I need to memorize versus what I need to understand conceptually."}, {"id": "st3", "tool": "ChatGPT", "cat": "Study", "title": "Create Flashcard Set", "tags": ["Flashcards", "Memory"], "credit": "PromptBlud Team", "text": "Create a set of 20 flashcards for studying [topic]. Format each card as: Front: [question or term] / Back: [answer or definition]. Include a mix of: definition cards, application cards that test understanding through examples, comparison cards that distinguish between related concepts, and cards testing cause-and-effect relationships. Vary difficulty from foundational recall to applied analysis."}, {"id": "st4", "tool": "Claude", "cat": "Study", "title": "Plan and Structure an Essay", "tags": ["Essay", "Academic"], "credit": "PromptBlud Team", "text": "Help me plan an essay on [topic]. My assignment is: [describe the prompt or task]. My current thinking is: [describe your position or argument]. Provide: a refined thesis statement that is specific and arguable, an essay structure with three to five main sections each with a clear purpose, the strongest evidence or reasoning for each section, the most important counterargument and how to address it, and the logical progression from introduction to conclusion."}, {"id": "st5", "tool": "ChatGPT", "cat": "Study", "title": "Solve Step by Step", "tags": ["Problem Solving", "STEM"], "credit": "PromptBlud Team", "text": "Solve this problem step by step: [paste the problem]. Show every step clearly labeled with reasoning. After the solution: identify what type of problem this is, list the key concepts or formulas required to solve it, explain the most common mistake students make on this type of problem, and provide a similar practice problem so I can test my understanding."}, {"id": "st6", "tool": "Claude", "cat": "Study", "title": "Build a Study Plan", "tags": ["Planning", "Exams"], "credit": "PromptBlud Team", "text": "Build a study plan for [exam, course, or subject] with [X weeks] remaining. I have [X hours per day] available. Topics to cover: [list]. My weakest areas are: [list]. Provide a week-by-week schedule that prioritizes weak areas first, specific daily session plans for the first week, a revision strategy for the final week before the exam, and three study techniques suited to this type of material."}, {"id": "st7", "tool": "ChatGPT", "cat": "Study", "title": "Quiz Me on This Material", "tags": ["Quiz", "Practice"], "credit": "PromptBlud Team", "text": "Quiz me on [topic or content]. Ask me 10 questions progressing from easy to hard: three basic recall questions, four comprehension questions requiring explanation or application, and three analysis questions requiring me to connect concepts or evaluate arguments. After each answer I provide, tell me whether I am correct, what the complete correct answer is, and correct any misconceptions in my response. Start with question one."}, {"id": "st8", "tool": "Claude", "cat": "Study", "title": "Research Paper Guidance", "tags": ["Research", "Academic"], "credit": "Community", "text": "I am writing a research paper on [topic] for [course or level]. My current research question is: [state it]. Help me: 1) Evaluate whether my research question is specific, original, and answerable, 2) Identify the main academic debates or schools of thought relevant to this topic, 3) Suggest what types of sources I need and why, 4) Recommend five specific search terms for academic databases, 5) Propose a thesis statement based on my current question."}];
+
+var TOOL_COLORS={ChatGPT:'#10b981',Claude:'#9b6dff',Midjourney:'#ff4444',Gemini:'#ffd644'};
+var currentPrompt=null;
+function openModal(id){
+  var p=PROMPTS.find(function(x){return x.id===id;});
+  if(!p)return;
+  currentPrompt=p;
+  var color=TOOL_COLORS[p.tool]||'#888';
+  document.getElementById('mToolPip').style.background=color;
+  document.getElementById('mToolName').textContent=p.tool;
+  document.getElementById('mCat').textContent=p.cat;
+  document.getElementById('mTitle').textContent=p.title;
+  document.getElementById('mCredit').textContent='By '+p.credit;
+  var html=p.text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\[([^\]]+)\]/g,'<span class="ph">[$1]</span>');
+  document.getElementById('mPrompt').innerHTML=html;
+  var btn=document.getElementById('copyBtn');
+  btn.textContent='Copy Prompt';btn.classList.remove('copied');
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){document.getElementById('modalOverlay').classList.remove('open');document.body.style.overflow='';}
+function closeModalOutside(e){if(e.target===document.getElementById('modalOverlay'))closeModal();}
+function copyFull(){
+  if(!currentPrompt)return;
+  var btn=document.getElementById('copyBtn');
+  var text=currentPrompt.text;
+  function doFallbackCopy(){
+    var ta=document.createElement('textarea');
+    ta.value=text;
+    ta.style.cssText='position:fixed;top:0;left:0;opacity:0;';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try{document.execCommand('copy');}catch(e){}
+    document.body.removeChild(ta);
+    btn.textContent='Copied!';btn.classList.add('copied');
+    setTimeout(function(){btn.textContent='Copy Prompt';btn.classList.remove('copied');},2200);
+  }
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(text).then(function(){
+      btn.textContent='Copied!';btn.classList.add('copied');
+      setTimeout(function(){btn.textContent='Copy Prompt';btn.classList.remove('copied');},2200);
+    }).catch(function(){doFallbackCopy();});
+  } else {
+    doFallbackCopy();
+  }
+}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();});
+
+var TOOL_COLORS={ChatGPT:'#10b981',Claude:'#9b6dff',Midjourney:'#ff4444',Gemini:'#ffd644'};
+var currentFilter='all',currentSearch='',showCount=18;
+function getFiltered(){
+  return PROMPTS.filter(function(p){
+    var mf=currentFilter==='all'||p.tool===currentFilter||p.cat.toLowerCase().indexOf(currentFilter.toLowerCase())!==-1||p.tags.some(function(t){return t.toLowerCase().indexOf(currentFilter.toLowerCase())!==-1;});
+    var q=currentSearch.toLowerCase();
+    var ms=!q||p.title.toLowerCase().indexOf(q)!==-1||p.text.toLowerCase().indexOf(q)!==-1||p.cat.toLowerCase().indexOf(q)!==-1||p.tool.toLowerCase().indexOf(q)!==-1;
+    return mf&&ms;
+  });
+}
+function makeCard(p){
+  var color=TOOL_COLORS[p.tool]||'#888';
+  var preview=p.text.replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  var tags=p.tags.map(function(t){return '<span class="ctag">'+t+'</span>';}).join('');
+  var q="'";
+  return '<div class="prompt-card" onclick="openModal('+q+p.id+q+')">'    +'<div class="card-meta"><span class="card-tool"><span class="tool-pip" style="background:'+color+'"></span>'+p.tool+'</span><span class="card-cat">'+p.cat+'</span></div>'    +'<div class="card-title">'+p.title+'</div>'    +'<div class="card-preview">'+preview+'</div>'    +'<div class="card-footer"><div class="card-tags">'+tags+'</div><button class="card-view-btn" onclick="event.stopPropagation();openModal('+q+p.id+q+')">View &#x2192;</button></div>'    +'</div>';
+}
+function renderGrid(){
+  var grid=document.getElementById('promptGrid');
+  var badge=document.getElementById('countBadge');
+  var filtered=getFiltered();
+  badge.textContent=filtered.length+' prompt'+(filtered.length!==1?'s':'');
+  if(!filtered.length){grid.innerHTML='<div style="padding:60px 24px;color:var(--text3);font-size:13px;grid-column:1/-1;">No prompts found.</div>';return;}
+  var visible=filtered.slice(0,showCount);
+  grid.innerHTML=visible.map(makeCard).join('');
+  var mw=document.getElementById('showMoreWrap');
+  if(filtered.length>showCount){mw.style.display='block';}else{mw.style.display='none';}
+}
+function showMore(){showCount+=12;renderGrid();}
+function filterBy(filter,el){
+  currentFilter=filter;currentSearch='';showCount=18;
+  document.getElementById('searchInput').value='';
+  document.querySelectorAll('.filter-tab').forEach(function(t){t.classList.remove('active');});
+  if(el)el.classList.add('active');
+  renderGrid();
+}
+function doSearch(){
+  currentSearch=document.getElementById('searchInput').value.trim();
+  currentFilter='all';showCount=18;
+  document.querySelectorAll('.filter-tab').forEach(function(t){t.classList.remove('active');});
+  document.querySelector('.filter-tab').classList.add('active');
+  renderGrid();
+}
+function doSubmit(){
+  var name=(document.getElementById('sName')||{value:''}).value.trim();
+  var title=(document.getElementById('sTitle')||{value:''}).value.trim();
+  var tool=(document.getElementById('sTool')||{value:''}).value;
+  var cat=(document.getElementById('sCat')||{value:''}).value;
+  var prompt=(document.getElementById('sPrompt')||{value:''}).value.trim();
+  if(!name||!title||!tool||!cat||!prompt){alert('Please fill in all required fields.');return;}
+  document.getElementById('submitForm').style.display='none';
+  document.getElementById('submitSuccess').classList.add('show');
+}
+</script>
+</body>
+</html>

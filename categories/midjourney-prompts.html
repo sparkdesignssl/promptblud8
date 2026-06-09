@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Midjourney Prompts 2026 — PromptBlud</title>
+<meta name="description" content="Tested Midjourney prompts for logos, portraits, interiors, products, and editorial art."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#080808;--bg2:#0f0f0f;--surface:#141414;--surface2:#1c1c1c;
+  --border:#1f1f1f;--border2:#2a2a2a;
+  --text:#f5f5f5;--text2:#888;--text3:#444;
+  --accent:#76ff80;--accent2:#4dff5a;
+  --accent-dim:rgba(118,255,128,0.07);--accent-glow:rgba(118,255,128,0.14);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;overflow-x:hidden;font-size:15px;}
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:var(--bg);}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px;}
+
+nav{display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:60px;border-bottom:1px solid var(--border);background:rgba(8,8,8,0.92);backdrop-filter:blur(20px);position:sticky;top:0;z-index:200;}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:18px;color:var(--text);text-decoration:none;letter-spacing:-0.02em;}
+.nav-logo .dot{color:var(--accent);}
+.nav-links{display:flex;gap:0;align-items:center;}
+.nav-links a{color:var(--text3);text-decoration:none;font-size:11px;font-weight:600;padding:5px 14px;transition:color 0.15s;letter-spacing:0.04em;text-transform:uppercase;}
+.nav-links a:hover,.nav-links a.active{color:var(--text2);}
+.nav-right{display:flex;align-items:center;gap:10px;}
+.btn{font-size:11px;font-weight:700;padding:7px 18px;border-radius:3px;cursor:pointer;text-decoration:none;font-family:'Syne',sans-serif;transition:all 0.15s;letter-spacing:0.05em;text-transform:uppercase;}
+.btn-ghost{background:none;border:1px solid var(--border2);color:var(--text3);}
+.btn-ghost:hover{border-color:var(--text3);color:var(--text);}
+.btn-accent{background:var(--accent);border:1px solid var(--accent);color:#000;}
+.btn-accent:hover{background:var(--accent2);}
+
+.prompt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:4px;overflow:hidden;}
+.prompt-card{background:var(--bg);padding:24px;cursor:pointer;transition:background 0.12s;display:flex;flex-direction:column;gap:12px;}
+.prompt-card:hover{background:var(--surface);}
+.card-meta{display:flex;align-items:center;justify-content:space-between;}
+.card-tool{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;font-family:'Syne',sans-serif;}
+.tool-pip{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+.card-cat{font-size:10px;color:var(--text3);letter-spacing:0.06em;text-transform:uppercase;font-weight:500;}
+.card-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;line-height:1.3;color:var(--text);letter-spacing:-0.01em;}
+.card-preview{font-family:'DM Mono',monospace;font-size:10.5px;color:var(--text3);line-height:1.7;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;flex:1;}
+.card-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;}
+.card-tags{display:flex;gap:4px;flex-wrap:wrap;min-width:0;}
+.ctag{font-size:9px;letter-spacing:0.07em;text-transform:uppercase;font-weight:600;color:var(--text3);background:var(--surface2);padding:3px 7px;border-radius:2px;font-family:'Syne',sans-serif;}
+.card-view-btn{font-size:10px;font-weight:700;padding:5px 12px;border-radius:2px;border:1px solid var(--border2);background:none;color:var(--text3);cursor:pointer;font-family:'Syne',sans-serif;letter-spacing:0.06em;text-transform:uppercase;transition:all 0.12s;white-space:nowrap;flex-shrink:0;}
+.card-view-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-dim);}
+
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:1000;display:none;align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(8px);}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--bg2);border:1px solid var(--border2);border-radius:8px;max-width:680px;width:100%;max-height:90vh;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 40px 80px rgba(0,0,0,0.8);animation:slideUp 0.2s ease;}
+@keyframes slideUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+.modal-header{display:flex;align-items:flex-start;justify-content:space-between;padding:28px 28px 0;gap:16px;}
+.modal-meta{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.modal-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;line-height:1.2;letter-spacing:-0.02em;}
+.modal-close{background:var(--surface2);border:1px solid var(--border2);color:var(--text3);width:32px;height:32px;border-radius:4px;cursor:pointer;font-size:16px;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all 0.12s;}
+.modal-close:hover{background:var(--surface);color:var(--text);}
+.modal-body{padding:20px 28px;overflow-y:auto;flex:1;}
+.modal-prompt-box{background:var(--surface);border:1px solid var(--border2);border-radius:6px;padding:20px;font-family:'DM Mono',monospace;font-size:12.5px;color:var(--text2);line-height:1.8;white-space:pre-wrap;word-break:break-word;user-select:text;-webkit-user-select:text;cursor:text;}
+.modal-prompt-box .ph{color:var(--accent);font-weight:500;}
+.modal-footer{display:flex;align-items:center;justify-content:space-between;padding:16px 28px 24px;gap:12px;border-top:1px solid var(--border);}
+.credit-line{font-size:11px;color:var(--text3);}
+.copy-full-btn{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;padding:9px 20px;border-radius:3px;border:none;background:var(--accent);color:#000;cursor:pointer;letter-spacing:0.06em;text-transform:uppercase;transition:all 0.15s;}
+.copy-full-btn:hover{background:var(--accent2);}
+.copy-full-btn.copied{background:#3d9970;color:#fff;}
+
+.newsletter-bar{padding:48px 40px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:32px;background:var(--bg2);}
+.nl-text h3{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;letter-spacing:-0.02em;margin-bottom:4px;}
+.nl-text p{font-size:13px;color:var(--text2);font-weight:300;}
+.nl-form{display:flex;gap:8px;flex-shrink:0;}
+.nl-form input{background:var(--surface);border:1px solid var(--border2);border-radius:3px;padding:9px 16px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;outline:none;width:220px;transition:border-color 0.15s;}
+.nl-form input:focus{border-color:var(--accent);}
+.nl-form input::placeholder{color:var(--text3);}
+.nl-form button{background:var(--accent);border:none;border-radius:3px;padding:9px 20px;color:#000;font-family:'Syne',sans-serif;font-weight:700;font-size:11px;cursor:pointer;letter-spacing:0.06em;text-transform:uppercase;}
+.nl-form button:hover{background:var(--accent2);}
+footer{padding:40px;border-top:1px solid var(--border);}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;margin-bottom:32px;}
+.footer-brand-name{font-family:'Syne',sans-serif;font-weight:800;font-size:16px;letter-spacing:-0.02em;text-decoration:none;color:var(--text);}
+.footer-brand p{font-size:12px;color:var(--text3);line-height:1.7;margin-top:10px;font-weight:300;}
+.footer-col h4{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text3);margin-bottom:14px;}
+.footer-col ul{list-style:none;}
+.footer-col li{margin-bottom:8px;}
+.footer-col a{font-size:12px;color:var(--text3);text-decoration:none;transition:color 0.12s;font-weight:300;}
+.footer-col a:hover{color:var(--text);}
+.footer-bottom{display:flex;justify-content:space-between;font-family:'DM Mono',monospace;font-size:10px;color:var(--text3);border-top:1px solid var(--border);padding-top:20px;}
+
+@media(max-width:960px){.footer-top{grid-template-columns:1fr 1fr;}}
+@media(max-width:640px){nav{padding:0 20px;}.nav-links{display:none;}.prompt-grid{grid-template-columns:1fr;}.newsletter-bar{flex-direction:column;text-align:center;padding:40px 20px;}.nl-form{flex-direction:column;}.nl-form input{width:100%;}.footer-top{grid-template-columns:1fr;}footer{padding:28px 20px;}}
+
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;}
+.section-label{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text3);}
+.count-badge{font-family:'DM Mono',monospace;font-size:10px;color:var(--accent);background:var(--accent-dim);padding:2px 8px;border-radius:2px;border:1px solid rgba(118,255,128,0.15);}
+
+.breadcrumb{padding:12px 40px;font-size:11px;color:var(--text3);border-bottom:1px solid var(--border);letter-spacing:0.02em;}
+.breadcrumb a{color:var(--text3);text-decoration:none;transition:color 0.12s;}
+.breadcrumb a:hover{color:var(--accent);}
+.breadcrumb span{margin:0 8px;color:var(--border2);}
+.page-hero{padding:48px 40px 36px;border-bottom:1px solid var(--border);position:relative;overflow:hidden;}
+.page-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 0% 50%,rgba(118,255,128,0.04),transparent 60%);pointer-events:none;}
+.page-kicker{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);margin-bottom:12px;}
+.page-h1{font-family:'Syne',sans-serif;font-size:clamp(30px,5vw,56px);font-weight:800;letter-spacing:-0.04em;text-transform:uppercase;line-height:0.9;margin-bottom:12px;}
+.page-h1 em{font-style:normal;color:var(--accent);}
+.page-desc{font-size:13px;color:var(--text2);max-width:560px;line-height:1.7;font-weight:300;}
+.page-layout{display:grid;grid-template-columns:1fr 200px;}
+.main-col{border-right:1px solid var(--border);padding:32px 40px;}
+.cat-sidebar{padding:24px;display:flex;flex-direction:column;gap:20px;}
+.sidebar-section h4{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text3);margin-bottom:12px;}
+.sidebar-link{display:block;padding:7px 0;border-bottom:1px solid var(--border);text-decoration:none;color:var(--text2);font-size:12px;transition:color 0.12s;font-weight:300;}
+.sidebar-link:last-child{border-bottom:none;}
+.sidebar-link:hover{color:var(--accent);}
+.sidebar-nl p{font-size:11px;color:var(--text3);line-height:1.5;margin-bottom:8px;font-weight:300;}
+.sidebar-nl input{width:100%;background:var(--surface);border:1px solid var(--border2);border-radius:3px;padding:7px 10px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:11px;outline:none;margin-bottom:6px;}
+.sidebar-nl input:focus{border-color:var(--accent);}
+.sidebar-nl button{width:100%;background:var(--accent);border:none;border-radius:3px;padding:7px;color:#000;font-family:'Syne',sans-serif;font-weight:700;cursor:pointer;font-size:10px;letter-spacing:0.06em;text-transform:uppercase;}
+@media(max-width:900px){.page-layout{grid-template-columns:1fr;}.cat-sidebar{display:none;}}
+@media(max-width:640px){.page-hero,.main-col{padding-left:20px;padding-right:20px;}.breadcrumb{padding-left:20px;padding-right:20px;}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="index.html">PromptBlud<span class="dot">.</span></a>
+  <div class="nav-links"><a href="chatgpt-prompts.html">ChatGPT</a><a href="claude-prompts.html">Claude</a><a href="midjourney-prompts.html" class="active">Midjourney</a><a href="gemini-prompts.html">Gemini</a><a href="business-prompts.html">Business</a><a href="writing-prompts.html">Writing</a><a href="coding-prompts.html">Coding</a><a href="study-prompts.html">Study</a></div>
+  <div class="nav-right">
+    <a href="submit/index.html" class="btn btn-ghost">Submit</a>
+    <a href="#newsletter" class="btn btn-accent">Weekly Drops</a>
+  </div>
+</nav>
+<div class="breadcrumb"><a href="../index.html">Home</a><span>/</span>Midjourney Prompts</div>
+<div class="page-hero">
+  <div class="page-kicker">Midjourney prompts — tested and curated</div>
+  <h1 class="page-h1"><em>MIDJOURNEY</em> PROMPTS</h1>
+  <p class="page-desc">Tested Midjourney prompts for logos, portraits, interiors, products, and editorial art.</p>
+</div>
+<div class="page-layout">
+  <div class="main-col">
+    <div class="section-head" style="margin-bottom:24px;">
+      <span class="section-label">15 prompts</span>
+      <span class="count-badge">Midjourney</span>
+    </div>
+    <div class="prompt-grid"><div class="prompt-card" onclick="openModal('mj1')">
+  <div class="card-meta">
+    <span class="card-tool"><span class="tool-pip" style="background:#ff4444"></span>Midjourney</span>
+    <span class="card-cat">Logo</span>
+  </div>
+  <div class="card-title">Minimalist Logo Mark</div>
+  <div class="card-preview">Minimalist logo mark for a [industry] company, geometric abstract symbol, single color on white background, vector style, professional, scalable, no text, no gradients, negative space concept, flat design --ar 1:1 --style raw --v 7</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Logo</span><span class="ctag">Branding</span></div>
+    <button class="card-view-btn" onclick="event.stopPropagation();openModal('mj1')">View &#x2192;</button>
+  </div>
+</div><div class="prompt-card" onclick="openModal('mj2')">
+  <div class="card-meta">
+    <span class="card-tool"><span class="tool-pip" style="background:#ff4444"></span>Midjourney</span>
+    <span class="card-cat">Photography</span>
+  </div>
+  <div class="card-title">Cinematic Portrait</div>
+  <div class="card-preview">Cinematic portrait photograph, [subject description], golden hour backlight with rim lighting, shot on Sony A7IV 85mm f/1.4 lens, shallow depth of field, warm film tones, editorial magazine quality, highly detailed --ar 4:5 --style raw --v 7</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Portrait</span><span class="ctag">Photography</span></div>
+    <button class="card-view-btn" onclick="event.stopPropagation();openModal('mj2')">View &#x2192;</button>
+  </div>
+</div><div class="prompt-card" onclick="openModal('mj3')">
+  <div class="card-meta">
+    <span class="card-tool"><span class="tool-pip" style="background:#ff4444"></span>Midjourney</span>
+    <span class="card-cat">Interior</span>
+  </div>
+  <div class="card-title">Luxury Interior Design</div>
+  <div class="card-preview">[Room type] interior design, [style: japandi, minimalist, or maximalist], morning light flooding through oversized windows, bespoke furniture, carefully considered material palette, professional architectural photography, wide angle lens, photorealistic --ar 16:9 --style raw --v 7</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Interior</span><span class="ctag">Architecture</span></div>
+    <button class="card-view-btn" onclick="event.stopPropagation();openModal('mj3')">View &#x2192;</button>
+  </div>
+</div><div class="prompt-card" onclick="openModal('mj4')">
+  <div class="card-meta">
+    <span class="card-tool"><span class="tool-pip" style="background:#ff4444"></span>Midjourney</span>
+    <span class="card-cat">Product</span>
+  </div>
+  <div class="card-title">Commercial Product Photography</div>
+  <div class="card-preview">[Product name] product photography on pure white background, dramatic controlled studio lighting with soft directional shadows, ultra sharp, commercial quality, photorealistic, 8k --ar 1:1 --style raw --v 7</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Product</span><span class="ctag">Commercial</span></div>
+    <button class="card-view-btn" onclick="event.stopPropagation();openModal('mj4')">View &#x2192;</button>
+  </div>
+</div><div class="prompt-card" onclick="openModal('mj5')">
+  <div class="card-meta">
+    <span class="card-tool"><span class="tool-pip" style="background:#ff4444"></span>Midjourney</span>
+    <span class="card-cat">Architecture</span>
+  </div>
+  <div class="card-title">Architectural Concept Render</div>
+  <div class="card-preview">Architectural concept render, [building type], [design style: brutalist, biophilic, or parametric], dramatic evening lighting, high detail materials, photorealistic architectural visualization, professional render --ar 16:9 --style raw --v 7</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Architecture</span><span class="ctag">Design</span></div>
+    <button class="card-view-btn" onclick="event.stopPropagation();openModal('mj5')">View &#x2192;</button>
+  </div>
+</div><div class="prompt-card" onclick="openModal('mj6')">
+  <div class="card-meta">
+    <span class="card-tool"><span class="tool-pip" style="background:#ff4444"></span>Midjourney</span>
+    <span class="card-cat">Illustration</span>
+  </div>
+  <div class="card-title">Editorial Illustration</div>
+  <div class="card-preview">Editorial illustration for [concept or theme], flat graphic design, bold geometric composition, limited three-color palette of [specify colors], New Yorker magazine aesthetic, sophisticated and thought-provoking --ar 4:3 --style raw --v 7</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Illustration</span><span class="ctag">Editorial</span></div>
+    <button class="card-view-btn" onclick="event.stopPropagation();openModal('mj6')">View &#x2192;</button>
+  </div>
+</div><div class="prompt-card" onclick="openModal('mj7')">
+  <div class="card-meta">
+    <span class="card-tool"><span class="tool-pip" style="background:#ff4444"></span>Midjourney</span>
+    <span class="card-cat">Typography</span>
+  </div>
+  <div class="card-title">Typographic Poster</div>
+  <div class="card-preview">Typographic poster design, [quote or phrase], bold experimental typography, dark background with high contrast, contemporary graphic design, [specify color accent], clean composition --ar 2:3 --style raw --v 7</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Typography</span><span class="ctag">Poster</span></div>
+    <button class="card-view-btn" onclick="event.stopPropagation();openModal('mj7')">View &#x2192;</button>
+  </div>
+</div><div class="prompt-card" onclick="openModal('mj8')">
+  <div class="card-meta">
+    <span class="card-tool"><span class="tool-pip" style="background:#ff4444"></span>Midjourney</span>
+    <span class="card-cat">Fashion</span>
+  </div>
+  <div class="card-title">Fashion Editorial</div>
+  <div class="card-preview">High fashion editorial photograph, [clothing or style description], avant-garde styling, dramatic single-source directional lighting, Vogue magazine aesthetic, highly detailed fabric texture, professional studio photography --ar 2:3 --style raw --v 7</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Fashion</span><span class="ctag">Photography</span></div>
+    <button class="card-view-btn" onclick="event.stopPropagation();openModal('mj8')">View &#x2192;</button>
+  </div>
+</div><div class="prompt-card" onclick="openModal('mj9')">
+  <div class="card-meta">
+    <span class="card-tool"><span class="tool-pip" style="background:#ff4444"></span>Midjourney</span>
+    <span class="card-cat">Food</span>
+  </div>
+  <div class="card-title">Food Photography</div>
+  <div class="card-preview">[Dish name] food photography, styled on [surface description], moody side lighting with natural shadows, shallow depth of field, editorial food styling, garnished and detailed, shot on Canon 5D 100mm macro lens --ar 4:5 --style raw --v 7</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Food</span><span class="ctag">Commercial</span></div>
+    <button class="card-view-btn" onclick="event.stopPropagation();openModal('mj9')">View &#x2192;</button>
+  </div>
+</div><div class="prompt-card" onclick="openModal('mj10')">
+  <div class="card-meta">
+    <span class="card-tool"><span class="tool-pip" style="background:#ff4444"></span>Midjourney</span>
+    <span class="card-cat">UI Design</span>
+  </div>
+  <div class="card-title">App UI Screen</div>
+  <div class="card-preview">Mobile app UI design for [app type], dark mode interface, clean card-based layout, modern sans-serif typography, subtle gradient accents, professional app screenshot style, [primary color] accent color --ar 9:19 --style raw --v 7</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">UI</span><span class="ctag">Design</span></div>
+    <button class="card-view-btn" onclick="event.stopPropagation();openModal('mj10')">View &#x2192;</button>
+  </div>
+</div><div class="prompt-card" onclick="openModal('mj11')">
+  <div class="card-meta">
+    <span class="card-tool"><span class="tool-pip" style="background:#ff4444"></span>Midjourney</span>
+    <span class="card-cat">Branding</span>
+  </div>
+  <div class="card-title">Brand Identity Mockup</div>
+  <div class="card-preview">Brand identity mockup for [brand name or type], minimal stationery set including business card, letterhead and envelope, flat lay composition, clean white surface, professional photography style, high-end brand aesthetic --ar 16:9 --style raw --v 7</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Branding</span><span class="ctag">Mockup</span></div>
+    <button class="card-view-btn" onclick="event.stopPropagation();openModal('mj11')">View &#x2192;</button>
+  </div>
+</div><div class="prompt-card" onclick="openModal('mj12')">
+  <div class="card-meta">
+    <span class="card-tool"><span class="tool-pip" style="background:#ff4444"></span>Midjourney</span>
+    <span class="card-cat">Character</span>
+  </div>
+  <div class="card-title">Character Design Sheet</div>
+  <div class="card-preview">Character design concept art for [character description], three-quarter view pose, detailed costume and accessories, strong silhouette, professional character sheet style, clean line work, [art style: realistic, stylized, or painterly] --ar 2:3 --style raw --v 7</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Character</span><span class="ctag">Concept Art</span></div>
+    <button class="card-view-btn" onclick="event.stopPropagation();openModal('mj12')">View &#x2192;</button>
+  </div>
+</div><div class="prompt-card" onclick="openModal('mj13')">
+  <div class="card-meta">
+    <span class="card-tool"><span class="tool-pip" style="background:#ff4444"></span>Midjourney</span>
+    <span class="card-cat">Abstract</span>
+  </div>
+  <div class="card-title">Abstract Artwork</div>
+  <div class="card-preview">Abstract artwork exploring [theme or emotion], [medium: oil painting, digital, or watercolor], dynamic composition, [color palette description], textural detail, gallery quality --ar 1:1 --style raw --v 7</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Abstract</span><span class="ctag">Art</span></div>
+    <button class="card-view-btn" onclick="event.stopPropagation();openModal('mj13')">View &#x2192;</button>
+  </div>
+</div><div class="prompt-card" onclick="openModal('mj14')">
+  <div class="card-meta">
+    <span class="card-tool"><span class="tool-pip" style="background:#ff4444"></span>Midjourney</span>
+    <span class="card-cat">Landscape</span>
+  </div>
+  <div class="card-title">Landscape Photography</div>
+  <div class="card-preview">[Scene description], golden hour light with atmospheric haze, dramatic sky, shot on Phase One IQ4 camera, National Geographic quality, tack sharp foreground, 8k resolution --ar 3:2 --style raw --v 7</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Landscape</span><span class="ctag">Photography</span></div>
+    <button class="card-view-btn" onclick="event.stopPropagation();openModal('mj14')">View &#x2192;</button>
+  </div>
+</div><div class="prompt-card" onclick="openModal('mj15')">
+  <div class="card-meta">
+    <span class="card-tool"><span class="tool-pip" style="background:#ff4444"></span>Midjourney</span>
+    <span class="card-cat">Packaging</span>
+  </div>
+  <div class="card-title">Product Packaging Design</div>
+  <div class="card-preview">[Product type] packaging design for [brand style: luxury, organic, or minimal], [container type: box, bottle, or bag], clean label design, [color palette], product photography on white background, commercial quality render --ar 4:5 --style raw --v 7</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Packaging</span><span class="ctag">Branding</span></div>
+    <button class="card-view-btn" onclick="event.stopPropagation();openModal('mj15')">View &#x2192;</button>
+  </div>
+</div></div>
+  </div>
+  <aside class="cat-sidebar">
+    <div class="sidebar-section">
+      <h4>By Tool</h4>
+      <a href="chatgpt-prompts.html" class="sidebar-link">ChatGPT</a>
+      <a href="claude-prompts.html" class="sidebar-link">Claude</a>
+      <a href="midjourney-prompts.html" class="sidebar-link">Midjourney</a>
+      <a href="gemini-prompts.html" class="sidebar-link">Gemini</a>
+    </div>
+    <div class="sidebar-section">
+      <h4>By Use Case</h4>
+      <a href="business-prompts.html" class="sidebar-link">Business</a>
+      <a href="writing-prompts.html" class="sidebar-link">Writing</a>
+      <a href="coding-prompts.html" class="sidebar-link">Coding</a>
+      <a href="study-prompts.html" class="sidebar-link">Study</a>
+    </div>
+    <div class="sidebar-nl">
+      <h4 style="font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text3);margin-bottom:8px;">Weekly Drops</h4>
+      <p>New prompts every week.</p>
+      <input type="email" placeholder="your@email.com"/>
+      <button>Subscribe</button>
+    </div>
+  </aside>
+</div>
+<div class="newsletter-bar" id="newsletter">
+  <div class="nl-text"><h3>Weekly Prompt Drops</h3><p>New prompts every week. No spam.</p></div>
+  <div class="nl-form"><input type="email" placeholder="your@email.com"/><button>Subscribe</button></div>
+</div>
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a class="footer-brand-name" href="index.html">PromptBlud<span style="color:var(--accent)">.</span></a>
+      <p>A community-built library of tested AI prompts. Free forever.</p>
+    </div>
+    <div class="footer-col"><h4>By Tool</h4><ul>
+      <li><a href="chatgpt-prompts.html">ChatGPT</a></li>
+      <li><a href="claude-prompts.html">Claude</a></li>
+      <li><a href="midjourney-prompts.html">Midjourney</a></li>
+      <li><a href="gemini-prompts.html">Gemini</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>By Use Case</h4><ul>
+      <li><a href="business-prompts.html">Business</a></li>
+      <li><a href="writing-prompts.html">Writing</a></li>
+      <li><a href="coding-prompts.html">Coding</a></li>
+      <li><a href="study-prompts.html">Study</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Site</h4><ul>
+      <li><a href="../submit/index.html" href="submit/index.html">Submit a Prompt</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Privacy Policy</a></li>
+    </ul></div>
+  </div>
+  <div class="footer-bottom"><span>&copy; 2026 PromptBlud</span><span>Built by the community</span></div>
+</footer>
+
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-meta">
+          <span class="card-tool"><span class="tool-pip" id="mToolPip"></span><span id="mToolName"></span></span>
+          <span class="card-cat" id="mCat"></span>
+        </div>
+        <div class="modal-title" id="mTitle"></div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">&#x2715;</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-prompt-box" id="mPrompt"></div>
+    </div>
+    <div class="modal-footer">
+      <div class="credit-line" id="mCredit"></div>
+      <button class="copy-full-btn" id="copyBtn" onclick="copyFull()">Copy Prompt</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var PROMPTS=[{"id": "mj1", "tool": "Midjourney", "cat": "Logo", "title": "Minimalist Logo Mark", "tags": ["Logo", "Branding"], "credit": "PromptBlud Team", "text": "Minimalist logo mark for a [industry] company, geometric abstract symbol, single color on white background, vector style, professional, scalable, no text, no gradients, negative space concept, flat design --ar 1:1 --style raw --v 7"}, {"id": "mj2", "tool": "Midjourney", "cat": "Photography", "title": "Cinematic Portrait", "tags": ["Portrait", "Photography"], "credit": "PromptBlud Team", "text": "Cinematic portrait photograph, [subject description], golden hour backlight with rim lighting, shot on Sony A7IV 85mm f/1.4 lens, shallow depth of field, warm film tones, editorial magazine quality, highly detailed --ar 4:5 --style raw --v 7"}, {"id": "mj3", "tool": "Midjourney", "cat": "Interior", "title": "Luxury Interior Design", "tags": ["Interior", "Architecture"], "credit": "PromptBlud Team", "text": "[Room type] interior design, [style: japandi, minimalist, or maximalist], morning light flooding through oversized windows, bespoke furniture, carefully considered material palette, professional architectural photography, wide angle lens, photorealistic --ar 16:9 --style raw --v 7"}, {"id": "mj4", "tool": "Midjourney", "cat": "Product", "title": "Commercial Product Photography", "tags": ["Product", "Commercial"], "credit": "PromptBlud Team", "text": "[Product name] product photography on pure white background, dramatic controlled studio lighting with soft directional shadows, ultra sharp, commercial quality, photorealistic, 8k --ar 1:1 --style raw --v 7"}, {"id": "mj5", "tool": "Midjourney", "cat": "Architecture", "title": "Architectural Concept Render", "tags": ["Architecture", "Design"], "credit": "PromptBlud Team", "text": "Architectural concept render, [building type], [design style: brutalist, biophilic, or parametric], dramatic evening lighting, high detail materials, photorealistic architectural visualization, professional render --ar 16:9 --style raw --v 7"}, {"id": "mj6", "tool": "Midjourney", "cat": "Illustration", "title": "Editorial Illustration", "tags": ["Illustration", "Editorial"], "credit": "Community", "text": "Editorial illustration for [concept or theme], flat graphic design, bold geometric composition, limited three-color palette of [specify colors], New Yorker magazine aesthetic, sophisticated and thought-provoking --ar 4:3 --style raw --v 7"}, {"id": "mj7", "tool": "Midjourney", "cat": "Typography", "title": "Typographic Poster", "tags": ["Typography", "Poster"], "credit": "Community", "text": "Typographic poster design, [quote or phrase], bold experimental typography, dark background with high contrast, contemporary graphic design, [specify color accent], clean composition --ar 2:3 --style raw --v 7"}, {"id": "mj8", "tool": "Midjourney", "cat": "Fashion", "title": "Fashion Editorial", "tags": ["Fashion", "Photography"], "credit": "Community", "text": "High fashion editorial photograph, [clothing or style description], avant-garde styling, dramatic single-source directional lighting, Vogue magazine aesthetic, highly detailed fabric texture, professional studio photography --ar 2:3 --style raw --v 7"}, {"id": "mj9", "tool": "Midjourney", "cat": "Food", "title": "Food Photography", "tags": ["Food", "Commercial"], "credit": "Community", "text": "[Dish name] food photography, styled on [surface description], moody side lighting with natural shadows, shallow depth of field, editorial food styling, garnished and detailed, shot on Canon 5D 100mm macro lens --ar 4:5 --style raw --v 7"}, {"id": "mj10", "tool": "Midjourney", "cat": "UI Design", "title": "App UI Screen", "tags": ["UI", "Design"], "credit": "Community", "text": "Mobile app UI design for [app type], dark mode interface, clean card-based layout, modern sans-serif typography, subtle gradient accents, professional app screenshot style, [primary color] accent color --ar 9:19 --style raw --v 7"}, {"id": "mj11", "tool": "Midjourney", "cat": "Branding", "title": "Brand Identity Mockup", "tags": ["Branding", "Mockup"], "credit": "Community", "text": "Brand identity mockup for [brand name or type], minimal stationery set including business card, letterhead and envelope, flat lay composition, clean white surface, professional photography style, high-end brand aesthetic --ar 16:9 --style raw --v 7"}, {"id": "mj12", "tool": "Midjourney", "cat": "Character", "title": "Character Design Sheet", "tags": ["Character", "Concept Art"], "credit": "Community", "text": "Character design concept art for [character description], three-quarter view pose, detailed costume and accessories, strong silhouette, professional character sheet style, clean line work, [art style: realistic, stylized, or painterly] --ar 2:3 --style raw --v 7"}, {"id": "mj13", "tool": "Midjourney", "cat": "Abstract", "title": "Abstract Artwork", "tags": ["Abstract", "Art"], "credit": "Community", "text": "Abstract artwork exploring [theme or emotion], [medium: oil painting, digital, or watercolor], dynamic composition, [color palette description], textural detail, gallery quality --ar 1:1 --style raw --v 7"}, {"id": "mj14", "tool": "Midjourney", "cat": "Landscape", "title": "Landscape Photography", "tags": ["Landscape", "Photography"], "credit": "PromptBlud Team", "text": "[Scene description], golden hour light with atmospheric haze, dramatic sky, shot on Phase One IQ4 camera, National Geographic quality, tack sharp foreground, 8k resolution --ar 3:2 --style raw --v 7"}, {"id": "mj15", "tool": "Midjourney", "cat": "Packaging", "title": "Product Packaging Design", "tags": ["Packaging", "Branding"], "credit": "Community", "text": "[Product type] packaging design for [brand style: luxury, organic, or minimal], [container type: box, bottle, or bag], clean label design, [color palette], product photography on white background, commercial quality render --ar 4:5 --style raw --v 7"}];
+
+var TOOL_COLORS={ChatGPT:'#10b981',Claude:'#9b6dff',Midjourney:'#ff4444',Gemini:'#ffd644'};
+var currentPrompt=null;
+function openModal(id){
+  var p=PROMPTS.find(function(x){return x.id===id;});
+  if(!p)return;
+  currentPrompt=p;
+  var color=TOOL_COLORS[p.tool]||'#888';
+  document.getElementById('mToolPip').style.background=color;
+  document.getElementById('mToolName').textContent=p.tool;
+  document.getElementById('mCat').textContent=p.cat;
+  document.getElementById('mTitle').textContent=p.title;
+  document.getElementById('mCredit').textContent='By '+p.credit;
+  var html=p.text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\[([^\]]+)\]/g,'<span class="ph">[$1]</span>');
+  document.getElementById('mPrompt').innerHTML=html;
+  var btn=document.getElementById('copyBtn');
+  btn.textContent='Copy Prompt';btn.classList.remove('copied');
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){document.getElementById('modalOverlay').classList.remove('open');document.body.style.overflow='';}
+function closeModalOutside(e){if(e.target===document.getElementById('modalOverlay'))closeModal();}
+function copyFull(){
+  if(!currentPrompt)return;
+  var btn=document.getElementById('copyBtn');
+  var text=currentPrompt.text;
+  function doFallbackCopy(){
+    var ta=document.createElement('textarea');
+    ta.value=text;
+    ta.style.cssText='position:fixed;top:0;left:0;opacity:0;';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try{document.execCommand('copy');}catch(e){}
+    document.body.removeChild(ta);
+    btn.textContent='Copied!';btn.classList.add('copied');
+    setTimeout(function(){btn.textContent='Copy Prompt';btn.classList.remove('copied');},2200);
+  }
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(text).then(function(){
+      btn.textContent='Copied!';btn.classList.add('copied');
+      setTimeout(function(){btn.textContent='Copy Prompt';btn.classList.remove('copied');},2200);
+    }).catch(function(){doFallbackCopy();});
+  } else {
+    doFallbackCopy();
+  }
+}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();});
+
+</script>
+</body>
+</html>

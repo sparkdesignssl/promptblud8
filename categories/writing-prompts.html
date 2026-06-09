@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Writing Prompts 2026 — PromptBlud</title>
+<meta name="description" content="Writing prompts for blog posts, email, fiction, speeches, newsletters, and editing."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#080808;--bg2:#0f0f0f;--surface:#141414;--surface2:#1c1c1c;
+  --border:#1f1f1f;--border2:#2a2a2a;
+  --text:#f5f5f5;--text2:#888;--text3:#444;
+  --accent:#76ff80;--accent2:#4dff5a;
+  --accent-dim:rgba(118,255,128,0.07);--accent-glow:rgba(118,255,128,0.14);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;overflow-x:hidden;font-size:15px;}
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:var(--bg);}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px;}
+
+nav{display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:60px;border-bottom:1px solid var(--border);background:rgba(8,8,8,0.92);backdrop-filter:blur(20px);position:sticky;top:0;z-index:200;}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:18px;color:var(--text);text-decoration:none;letter-spacing:-0.02em;}
+.nav-logo .dot{color:var(--accent);}
+.nav-links{display:flex;gap:0;align-items:center;}
+.nav-links a{color:var(--text3);text-decoration:none;font-size:11px;font-weight:600;padding:5px 14px;transition:color 0.15s;letter-spacing:0.04em;text-transform:uppercase;}
+.nav-links a:hover,.nav-links a.active{color:var(--text2);}
+.nav-right{display:flex;align-items:center;gap:10px;}
+.btn{font-size:11px;font-weight:700;padding:7px 18px;border-radius:3px;cursor:pointer;text-decoration:none;font-family:'Syne',sans-serif;transition:all 0.15s;letter-spacing:0.05em;text-transform:uppercase;}
+.btn-ghost{background:none;border:1px solid var(--border2);color:var(--text3);}
+.btn-ghost:hover{border-color:var(--text3);color:var(--text);}
+.btn-accent{background:var(--accent);border:1px solid var(--accent);color:#000;}
+.btn-accent:hover{background:var(--accent2);}
+
+.prompt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:4px;overflow:hidden;}
+.prompt-card{background:var(--bg);padding:24px;cursor:pointer;transition:background 0.12s;display:flex;flex-direction:column;gap:12px;}
+.prompt-card:hover{background:var(--surface);}
+.card-meta{display:flex;align-items:center;justify-content:space-between;}
+.card-tool{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;font-family:'Syne',sans-serif;}
+.tool-pip{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+.card-cat{font-size:10px;color:var(--text3);letter-spacing:0.06em;text-transform:uppercase;font-weight:500;}
+.card-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;line-height:1.3;color:var(--text);letter-spacing:-0.01em;}
+.card-preview{font-family:'DM Mono',monospace;font-size:10.5px;color:var(--text3);line-height:1.7;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;flex:1;}
+.card-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;}
+.card-tags{display:flex;gap:4px;flex-wrap:wrap;min-width:0;}
+.ctag{font-size:9px;letter-spacing:0.07em;text-transform:uppercase;font-weight:600;color:var(--text3);background:var(--surface2);padding:3px 7px;border-radius:2px;font-family:'Syne',sans-serif;}
+.card-view-btn{font-size:10px;font-weight:700;padding:5px 12px;border-radius:2px;border:1px solid var(--border2);background:none;color:var(--text3);cursor:pointer;font-family:'Syne',sans-serif;letter-spacing:0.06em;text-transform:uppercase;transition:all 0.12s;white-space:nowrap;flex-shrink:0;}
+.card-view-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-dim);}
+
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:1000;display:none;align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(8px);}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--bg2);border:1px solid var(--border2);border-radius:8px;max-width:680px;width:100%;max-height:90vh;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 40px 80px rgba(0,0,0,0.8);animation:slideUp 0.2s ease;}
+@keyframes slideUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+.modal-header{display:flex;align-items:flex-start;justify-content:space-between;padding:28px 28px 0;gap:16px;}
+.modal-meta{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.modal-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;line-height:1.2;letter-spacing:-0.02em;}
+.modal-close{background:var(--surface2);border:1px solid var(--border2);color:var(--text3);width:32px;height:32px;border-radius:4px;cursor:pointer;font-size:16px;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all 0.12s;}
+.modal-close:hover{background:var(--surface);color:var(--text);}
+.modal-body{padding:20px 28px;overflow-y:auto;flex:1;}
+.modal-prompt-box{background:var(--surface);border:1px solid var(--border2);border-radius:6px;padding:20px;font-family:'DM Mono',monospace;font-size:12.5px;color:var(--text2);line-height:1.8;white-space:pre-wrap;word-break:break-word;user-select:text;-webkit-user-select:text;cursor:text;}
+.modal-prompt-box .ph{color:var(--accent);font-weight:500;}
+.modal-footer{display:flex;align-items:center;justify-content:space-between;padding:16px 28px 24px;gap:12px;border-top:1px solid var(--border);}
+.credit-line{font-size:11px;color:var(--text3);}
+.copy-full-btn{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;padding:9px 20px;border-radius:3px;border:none;background:var(--accent);color:#000;cursor:pointer;letter-spacing:0.06em;text-transform:uppercase;transition:all 0.15s;}
+.copy-full-btn:hover{background:var(--accent2);}
+.copy-full-btn.copied{background:#3d9970;color:#fff;}
+
+.newsletter-bar{padding:48px 40px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:32px;background:var(--bg2);}
+.nl-text h3{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;letter-spacing:-0.02em;margin-bottom:4px;}
+.nl-text p{font-size:13px;color:var(--text2);font-weight:300;}
+.nl-form{display:flex;gap:8px;flex-shrink:0;}
+.nl-form input{background:var(--surface);border:1px solid var(--border2);border-radius:3px;padding:9px 16px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;outline:none;width:220px;transition:border-color 0.15s;}
+.nl-form input:focus{border-color:var(--accent);}
+.nl-form input::placeholder{color:var(--text3);}
+.nl-form button{background:var(--accent);border:none;border-radius:3px;padding:9px 20px;color:#000;font-family:'Syne',sans-serif;font-weight:700;font-size:11px;cursor:pointer;letter-spacing:0.06em;text-transform:uppercase;}
+.nl-form button:hover{background:var(--accent2);}
+footer{padding:40px;border-top:1px solid var(--border);}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;margin-bottom:32px;}
+.footer-brand-name{font-family:'Syne',sans-serif;font-weight:800;font-size:16px;letter-spacing:-0.02em;text-decoration:none;color:var(--text);}
+.footer-brand p{font-size:12px;color:var(--text3);line-height:1.7;margin-top:10px;font-weight:300;}
+.footer-col h4{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text3);margin-bottom:14px;}
+.footer-col ul{list-style:none;}
+.footer-col li{margin-bottom:8px;}
+.footer-col a{font-size:12px;color:var(--text3);text-decoration:none;transition:color 0.12s;font-weight:300;}
+.footer-col a:hover{color:var(--text);}
+.footer-bottom{display:flex;justify-content:space-between;font-family:'DM Mono',monospace;font-size:10px;color:var(--text3);border-top:1px solid var(--border);padding-top:20px;}
+
+@media(max-width:960px){.footer-top{grid-template-columns:1fr 1fr;}}
+@media(max-width:640px){nav{padding:0 20px;}.nav-links{display:none;}.prompt-grid{grid-template-columns:1fr;}.newsletter-bar{flex-direction:column;text-align:center;padding:40px 20px;}.nl-form{flex-direction:column;}.nl-form input{width:100%;}.footer-top{grid-template-columns:1fr;}footer{padding:28px 20px;}}
+
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;}
+.section-label{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text3);}
+.count-badge{font-family:'DM Mono',monospace;font-size:10px;color:var(--accent);background:var(--accent-dim);padding:2px 8px;border-radius:2px;border:1px solid rgba(118,255,128,0.15);}
+
+.breadcrumb{padding:12px 40px;font-size:11px;color:var(--text3);border-bottom:1px solid var(--border);letter-spacing:0.02em;}
+.breadcrumb a{color:var(--text3);text-decoration:none;transition:color 0.12s;}
+.breadcrumb a:hover{color:var(--accent);}
+.breadcrumb span{margin:0 8px;color:var(--border2);}
+.page-hero{padding:48px 40px 36px;border-bottom:1px solid var(--border);position:relative;overflow:hidden;}
+.page-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 0% 50%,rgba(118,255,128,0.04),transparent 60%);pointer-events:none;}
+.page-kicker{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);margin-bottom:12px;}
+.page-h1{font-family:'Syne',sans-serif;font-size:clamp(30px,5vw,56px);font-weight:800;letter-spacing:-0.04em;text-transform:uppercase;line-height:0.9;margin-bottom:12px;}
+.page-h1 em{font-style:normal;color:var(--accent);}
+.page-desc{font-size:13px;color:var(--text2);max-width:560px;line-height:1.7;font-weight:300;}
+.page-layout{display:grid;grid-template-columns:1fr 200px;}
+.main-col{border-right:1px solid var(--border);padding:32px 40px;}
+.cat-sidebar{padding:24px;display:flex;flex-direction:column;gap:20px;}
+.sidebar-section h4{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text3);margin-bottom:12px;}
+.sidebar-link{display:block;padding:7px 0;border-bottom:1px solid var(--border);text-decoration:none;color:var(--text2);font-size:12px;transition:color 0.12s;font-weight:300;}
+.sidebar-link:last-child{border-bottom:none;}
+.sidebar-link:hover{color:var(--accent);}
+.sidebar-nl p{font-size:11px;color:var(--text3);line-height:1.5;margin-bottom:8px;font-weight:300;}
+.sidebar-nl input{width:100%;background:var(--surface);border:1px solid var(--border2);border-radius:3px;padding:7px 10px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:11px;outline:none;margin-bottom:6px;}
+.sidebar-nl input:focus{border-color:var(--accent);}
+.sidebar-nl button{width:100%;background:var(--accent);border:none;border-radius:3px;padding:7px;color:#000;font-family:'Syne',sans-serif;font-weight:700;cursor:pointer;font-size:10px;letter-spacing:0.06em;text-transform:uppercase;}
+@media(max-width:900px){.page-layout{grid-template-columns:1fr;}.cat-sidebar{display:none;}}
+@media(max-width:640px){.page-hero,.main-col{padding-left:20px;padding-right:20px;}.breadcrumb{padding-left:20px;padding-right:20px;}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="index.html">PromptBlud<span class="dot">.</span></a>
+  <div class="nav-links"><a href="chatgpt-prompts.html">ChatGPT</a><a href="claude-prompts.html">Claude</a><a href="midjourney-prompts.html">Midjourney</a><a href="gemini-prompts.html">Gemini</a><a href="business-prompts.html">Business</a><a href="writing-prompts.html" class="active">Writing</a><a href="coding-prompts.html">Coding</a><a href="study-prompts.html">Study</a></div>
+  <div class="nav-right">
+    <a href="submit/index.html" class="btn btn-ghost">Submit</a>
+    <a href="#newsletter" class="btn btn-accent">Weekly Drops</a>
+  </div>
+</nav>
+<div class="breadcrumb"><a href="../index.html">Home</a><span>/</span>Writing Prompts</div>
+<div class="page-hero">
+  <div class="page-kicker">Writing prompts — tested and curated</div>
+  <h1 class="page-h1"><em>WRITING</em> PROMPTS</h1>
+  <p class="page-desc">Writing prompts for blog posts, email, fiction, speeches, newsletters, and editing.</p>
+</div>
+<div class="page-layout">
+  <div class="main-col">
+    <div class="section-head" style="margin-bottom:24px;">
+      <span class="section-label">13 prompts</span>
+      <span class="count-badge">Writing</span>
+    </div>
+    <div class="prompt-grid"><div class="prompt-card" onclick="openModal('cl1')">
+  <div class="card-meta">
+    <span class="card-tool"><span class="tool-pip" style="background:#9b6dff"></span>Claude</span>
+    <span class="card-cat">Writing</span>
+  </div>
+  <div class="card-title">Write a Blog Post That Ranks</div>
+  <div class="card-preview">Write a 1500-word SEO blog post about [topic] targeting the primary keyword [keyword]. Structure: an opening hook that is not a question, H2 subheadings every 300 words, a FAQ section at the end with three questions, and a conclusion with a clear CTA. Tone: conversational but authoritative. Do not use listicles as the main format. Do not use phrases like delve, in conclusion, or certainly. Write like a knowledgeable human, not an AI assistant.</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">SEO</span><span class="ctag">Blog</span></div>
+    <button class="card-view-btn" onclick="event.stopPropagation();openModal('cl1')">View &#x2192;</button>
+  </div>
+</div><div class="prompt-card" onclick="openModal('cl5')">
+  <div class="card-meta">
+    <span class="card-tool"><span class="tool-pip" style="background:#9b6dff"></span>Claude</span>
+    <span class="card-cat">Editing</span>
+  </div>
+  <div class="card-title">Rewrite This to Sound Human</div>
+  <div class="card-preview">Rewrite the following text so it sounds completely human-written. Remove: passive voice, cliches, AI-typical phrases such as delve, certainly, moreover, and in conclusion, and overly formal language. Replace with: active voice, natural sentence rhythm, varied sentence lengths, and genuine personality. Keep all the original information and meaning. Show me the before and after and briefly explain the key changes. Original text: [paste here]</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Editing</span><span class="ctag">Writing</span></div>
+    <button class="card-view-btn" onclick="event.stopPropagation();openModal('cl5')">View &#x2192;</button>
+  </div>
+</div><div class="prompt-card" onclick="openModal('cl8')">
+  <div class="card-meta">
+    <span class="card-tool"><span class="tool-pip" style="background:#9b6dff"></span>Claude</span>
+    <span class="card-cat">Writing</span>
+  </div>
+  <div class="card-title">Generate 20 Unconventional Ideas</div>
+  <div class="card-preview">Generate 20 unconventional ideas for [problem or goal]. Rules: exclude the first ten things that come to mind, at least five ideas must be genuinely counterintuitive or surprising, every idea must be actionable not abstract. For each idea: one sentence describing what it is, and one sentence explaining why it might work. I want ideas that make me think I would not have come up with that on my own.</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Creativity</span><span class="ctag">Ideation</span></div>
+    <button class="card-view-btn" onclick="event.stopPropagation();openModal('cl8')">View &#x2192;</button>
+  </div>
+</div><div class="prompt-card" onclick="openModal('cl9')">
+  <div class="card-meta">
+    <span class="card-tool"><span class="tool-pip" style="background:#9b6dff"></span>Claude</span>
+    <span class="card-cat">Writing</span>
+  </div>
+  <div class="card-title">Write a Compelling Cover Letter</div>
+  <div class="card-preview">Write a cover letter for a [job title] position at [company]. My background: [brief description of relevant experience]. The key requirements of the role are: [list three to five requirements]. Do not use a generic template. Write it as a specific, confident case for why I am the right person for this exact role. Lead with something interesting, not with I am writing to apply. Under 300 words. No cliches.</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Career</span><span class="ctag">Writing</span></div>
+    <button class="card-view-btn" onclick="event.stopPropagation();openModal('cl9')">View &#x2192;</button>
+  </div>
+</div><div class="prompt-card" onclick="openModal('cl11')">
+  <div class="card-meta">
+    <span class="card-tool"><span class="tool-pip" style="background:#9b6dff"></span>Claude</span>
+    <span class="card-cat">Writing</span>
+  </div>
+  <div class="card-title">Write a Persuasive Essay</div>
+  <div class="card-preview">Write a persuasive essay arguing that [position or claim]. Length: [X words]. Audience: [describe who will read this]. Structure: a compelling opening that establishes the stakes, three to four well-supported arguments with evidence or reasoning for each, a steelman of the opposing view followed by a rebuttal, and a strong conclusion that calls for a specific belief or action. Avoid emotional manipulation. Win on logic and evidence.</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Writing</span><span class="ctag">Persuasion</span></div>
+    <button class="card-view-btn" onclick="event.stopPropagation();openModal('cl11')">View &#x2192;</button>
+  </div>
+</div><div class="prompt-card" onclick="openModal('wr1')">
+  <div class="card-meta">
+    <span class="card-tool"><span class="tool-pip" style="background:#9b6dff"></span>Claude</span>
+    <span class="card-cat">Writing</span>
+  </div>
+  <div class="card-title">Three Opening Hooks</div>
+  <div class="card-preview">Write three different opening paragraphs for a piece about [topic]. Version 1 opens with a specific surprising statistic. Version 2 opens with a brief scene or story that illustrates the core idea. Version 3 opens with a direct and provocative claim. Each should be under 100 words and leave the reader with no choice but to keep reading.</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Writing</span><span class="ctag">Hooks</span></div>
+    <button class="card-view-btn" onclick="event.stopPropagation();openModal('wr1')">View &#x2192;</button>
+  </div>
+</div><div class="prompt-card" onclick="openModal('wr2')">
+  <div class="card-meta">
+    <span class="card-tool"><span class="tool-pip" style="background:#10b981"></span>ChatGPT</span>
+    <span class="card-cat">Writing</span>
+  </div>
+  <div class="card-title">10 Headline Variations</div>
+  <div class="card-preview">Write 10 headline variations for this content: [describe your content or paste the draft]. Requirements: include at least two with specific numbers, two that create curiosity without clickbait, two that make a direct bold claim, two addressing a specific pain point, and two promising a concrete outcome. Grade each from 1 to 10 for likely click-through rate and explain the reasoning in one sentence each.</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Headlines</span><span class="ctag">Copy</span></div>
+    <button class="card-view-btn" onclick="event.stopPropagation();openModal('wr2')">View &#x2192;</button>
+  </div>
+</div><div class="prompt-card" onclick="openModal('wr3')">
+  <div class="card-meta">
+    <span class="card-tool"><span class="tool-pip" style="background:#9b6dff"></span>Claude</span>
+    <span class="card-cat">Writing</span>
+  </div>
+  <div class="card-title">Professional Email for Any Situation</div>
+  <div class="card-preview">Write a professional email for this situation: [describe the situation and context]. Desired tone: [formal, direct, or collaborative]. Goal of the email: [what you want to happen as a result]. Key points to include: [list them]. Constraints: under 200 words, a specific and informative subject line, and one clear next step as the CTA. Do not use filler openings like I hope this finds you well.</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Email</span><span class="ctag">Communication</span></div>
+    <button class="card-view-btn" onclick="event.stopPropagation();openModal('wr3')">View &#x2192;</button>
+  </div>
+</div><div class="prompt-card" onclick="openModal('wr4')">
+  <div class="card-meta">
+    <span class="card-tool"><span class="tool-pip" style="background:#9b6dff"></span>Claude</span>
+    <span class="card-cat">Writing</span>
+  </div>
+  <div class="card-title">Cut This by 30 Percent</div>
+  <div class="card-preview">Edit the following text by cutting it by at least 30 percent without losing any of the key information. Rules: eliminate every redundant phrase, cut every sentence that does not add new information, replace wordy constructions with direct ones, and shorten or remove any examples that are not essential. Show me the edited version followed by a brief note on what was cut and why. Original: [paste here]</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Editing</span><span class="ctag">Concision</span></div>
+    <button class="card-view-btn" onclick="event.stopPropagation();openModal('wr4')">View &#x2192;</button>
+  </div>
+</div><div class="prompt-card" onclick="openModal('wr5')">
+  <div class="card-meta">
+    <span class="card-tool"><span class="tool-pip" style="background:#10b981"></span>ChatGPT</span>
+    <span class="card-cat">Writing</span>
+  </div>
+  <div class="card-title">Short Story Opening Scene</div>
+  <div class="card-preview">Write the opening scene of a short story with this premise: [describe]. Requirements: start in the middle of the action, establish the character and setting within the first three paragraphs, create a specific and immediate conflict or tension, use showing not telling throughout, and end the scene on a beat that makes it impossible not to read the next part. Around 400 words.</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Fiction</span><span class="ctag">Creative</span></div>
+    <button class="card-view-btn" onclick="event.stopPropagation();openModal('wr5')">View &#x2192;</button>
+  </div>
+</div><div class="prompt-card" onclick="openModal('wr6')">
+  <div class="card-meta">
+    <span class="card-tool"><span class="tool-pip" style="background:#9b6dff"></span>Claude</span>
+    <span class="card-cat">Writing</span>
+  </div>
+  <div class="card-title">Keynote Speech Draft</div>
+  <div class="card-preview">Write a [X]-minute keynote speech about [topic] for [audience]. Structure: an opening that does not begin with a self-introduction, a central thesis stated clearly within the first two minutes, three supporting points each anchored with a specific story or example, a transition that connects back to the opening, and a closing call to action or challenge. Write the full speech, not an outline. Aim for spoken language, not written language.</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Speech</span><span class="ctag">Presentation</span></div>
+    <button class="card-view-btn" onclick="event.stopPropagation();openModal('wr6')">View &#x2192;</button>
+  </div>
+</div><div class="prompt-card" onclick="openModal('wr7')">
+  <div class="card-meta">
+    <span class="card-tool"><span class="tool-pip" style="background:#9b6dff"></span>Claude</span>
+    <span class="card-cat">Writing</span>
+  </div>
+  <div class="card-title">Weekly Newsletter Issue</div>
+  <div class="card-preview">Write a complete weekly newsletter issue for [brand or topic]. Sections: 1) A personal opener in two to three sentences that is conversational and specific, 2) One main piece of insight, analysis, or story around 300 words, 3) Three curated recommendations with a one-sentence reason for each, 4) A single question to prompt replies from readers. Write in the voice of a smart, direct friend sharing something they genuinely found useful this week.</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Newsletter</span><span class="ctag">Content</span></div>
+    <button class="card-view-btn" onclick="event.stopPropagation();openModal('wr7')">View &#x2192;</button>
+  </div>
+</div><div class="prompt-card" onclick="openModal('wr8')">
+  <div class="card-meta">
+    <span class="card-tool"><span class="tool-pip" style="background:#10b981"></span>ChatGPT</span>
+    <span class="card-cat">Writing</span>
+  </div>
+  <div class="card-title">Platform-Specific Content Repurpose</div>
+  <div class="card-preview">Take this content: [paste your article, video script, or post] and repurpose it for three different platforms. For LinkedIn: a professional insight post with a strong opening line, around 150 words. For Twitter: a 280-character punchy observation that stands alone. For Instagram: a caption with a hook first line, a concise message, and a closing question to drive comments. Maintain the core idea but adapt the tone and format for each platform.</div>
+  <div class="card-footer">
+    <div class="card-tags"><span class="ctag">Social Media</span><span class="ctag">Content</span></div>
+    <button class="card-view-btn" onclick="event.stopPropagation();openModal('wr8')">View &#x2192;</button>
+  </div>
+</div></div>
+  </div>
+  <aside class="cat-sidebar">
+    <div class="sidebar-section">
+      <h4>By Tool</h4>
+      <a href="chatgpt-prompts.html" class="sidebar-link">ChatGPT</a>
+      <a href="claude-prompts.html" class="sidebar-link">Claude</a>
+      <a href="midjourney-prompts.html" class="sidebar-link">Midjourney</a>
+      <a href="gemini-prompts.html" class="sidebar-link">Gemini</a>
+    </div>
+    <div class="sidebar-section">
+      <h4>By Use Case</h4>
+      <a href="business-prompts.html" class="sidebar-link">Business</a>
+      <a href="writing-prompts.html" class="sidebar-link">Writing</a>
+      <a href="coding-prompts.html" class="sidebar-link">Coding</a>
+      <a href="study-prompts.html" class="sidebar-link">Study</a>
+    </div>
+    <div class="sidebar-nl">
+      <h4 style="font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text3);margin-bottom:8px;">Weekly Drops</h4>
+      <p>New prompts every week.</p>
+      <input type="email" placeholder="your@email.com"/>
+      <button>Subscribe</button>
+    </div>
+  </aside>
+</div>
+<div class="newsletter-bar" id="newsletter">
+  <div class="nl-text"><h3>Weekly Prompt Drops</h3><p>New prompts every week. No spam.</p></div>
+  <div class="nl-form"><input type="email" placeholder="your@email.com"/><button>Subscribe</button></div>
+</div>
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a class="footer-brand-name" href="index.html">PromptBlud<span style="color:var(--accent)">.</span></a>
+      <p>A community-built library of tested AI prompts. Free forever.</p>
+    </div>
+    <div class="footer-col"><h4>By Tool</h4><ul>
+      <li><a href="chatgpt-prompts.html">ChatGPT</a></li>
+      <li><a href="claude-prompts.html">Claude</a></li>
+      <li><a href="midjourney-prompts.html">Midjourney</a></li>
+      <li><a href="gemini-prompts.html">Gemini</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>By Use Case</h4><ul>
+      <li><a href="business-prompts.html">Business</a></li>
+      <li><a href="writing-prompts.html">Writing</a></li>
+      <li><a href="coding-prompts.html">Coding</a></li>
+      <li><a href="study-prompts.html">Study</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Site</h4><ul>
+      <li><a href="../submit/index.html" href="submit/index.html">Submit a Prompt</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Privacy Policy</a></li>
+    </ul></div>
+  </div>
+  <div class="footer-bottom"><span>&copy; 2026 PromptBlud</span><span>Built by the community</span></div>
+</footer>
+
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-meta">
+          <span class="card-tool"><span class="tool-pip" id="mToolPip"></span><span id="mToolName"></span></span>
+          <span class="card-cat" id="mCat"></span>
+        </div>
+        <div class="modal-title" id="mTitle"></div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">&#x2715;</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-prompt-box" id="mPrompt"></div>
+    </div>
+    <div class="modal-footer">
+      <div class="credit-line" id="mCredit"></div>
+      <button class="copy-full-btn" id="copyBtn" onclick="copyFull()">Copy Prompt</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var PROMPTS=[{"id": "cl1", "tool": "Claude", "cat": "Writing", "title": "Write a Blog Post That Ranks", "tags": ["SEO", "Blog"], "credit": "PromptBlud Team", "text": "Write a 1500-word SEO blog post about [topic] targeting the primary keyword [keyword]. Structure: an opening hook that is not a question, H2 subheadings every 300 words, a FAQ section at the end with three questions, and a conclusion with a clear CTA. Tone: conversational but authoritative. Do not use listicles as the main format. Do not use phrases like delve, in conclusion, or certainly. Write like a knowledgeable human, not an AI assistant."}, {"id": "cl5", "tool": "Claude", "cat": "Editing", "title": "Rewrite This to Sound Human", "tags": ["Editing", "Writing"], "credit": "PromptBlud Team", "text": "Rewrite the following text so it sounds completely human-written. Remove: passive voice, cliches, AI-typical phrases such as delve, certainly, moreover, and in conclusion, and overly formal language. Replace with: active voice, natural sentence rhythm, varied sentence lengths, and genuine personality. Keep all the original information and meaning. Show me the before and after and briefly explain the key changes. Original text: [paste here]"}, {"id": "cl8", "tool": "Claude", "cat": "Writing", "title": "Generate 20 Unconventional Ideas", "tags": ["Creativity", "Ideation"], "credit": "PromptBlud Team", "text": "Generate 20 unconventional ideas for [problem or goal]. Rules: exclude the first ten things that come to mind, at least five ideas must be genuinely counterintuitive or surprising, every idea must be actionable not abstract. For each idea: one sentence describing what it is, and one sentence explaining why it might work. I want ideas that make me think I would not have come up with that on my own."}, {"id": "cl9", "tool": "Claude", "cat": "Writing", "title": "Write a Compelling Cover Letter", "tags": ["Career", "Writing"], "credit": "Community", "text": "Write a cover letter for a [job title] position at [company]. My background: [brief description of relevant experience]. The key requirements of the role are: [list three to five requirements]. Do not use a generic template. Write it as a specific, confident case for why I am the right person for this exact role. Lead with something interesting, not with I am writing to apply. Under 300 words. No cliches."}, {"id": "cl11", "tool": "Claude", "cat": "Writing", "title": "Write a Persuasive Essay", "tags": ["Writing", "Persuasion"], "credit": "Community", "text": "Write a persuasive essay arguing that [position or claim]. Length: [X words]. Audience: [describe who will read this]. Structure: a compelling opening that establishes the stakes, three to four well-supported arguments with evidence or reasoning for each, a steelman of the opposing view followed by a rebuttal, and a strong conclusion that calls for a specific belief or action. Avoid emotional manipulation. Win on logic and evidence."}, {"id": "wr1", "tool": "Claude", "cat": "Writing", "title": "Three Opening Hooks", "tags": ["Writing", "Hooks"], "credit": "PromptBlud Team", "text": "Write three different opening paragraphs for a piece about [topic]. Version 1 opens with a specific surprising statistic. Version 2 opens with a brief scene or story that illustrates the core idea. Version 3 opens with a direct and provocative claim. Each should be under 100 words and leave the reader with no choice but to keep reading."}, {"id": "wr2", "tool": "ChatGPT", "cat": "Writing", "title": "10 Headline Variations", "tags": ["Headlines", "Copy"], "credit": "PromptBlud Team", "text": "Write 10 headline variations for this content: [describe your content or paste the draft]. Requirements: include at least two with specific numbers, two that create curiosity without clickbait, two that make a direct bold claim, two addressing a specific pain point, and two promising a concrete outcome. Grade each from 1 to 10 for likely click-through rate and explain the reasoning in one sentence each."}, {"id": "wr3", "tool": "Claude", "cat": "Writing", "title": "Professional Email for Any Situation", "tags": ["Email", "Communication"], "credit": "PromptBlud Team", "text": "Write a professional email for this situation: [describe the situation and context]. Desired tone: [formal, direct, or collaborative]. Goal of the email: [what you want to happen as a result]. Key points to include: [list them]. Constraints: under 200 words, a specific and informative subject line, and one clear next step as the CTA. Do not use filler openings like I hope this finds you well."}, {"id": "wr4", "tool": "Claude", "cat": "Writing", "title": "Cut This by 30 Percent", "tags": ["Editing", "Concision"], "credit": "PromptBlud Team", "text": "Edit the following text by cutting it by at least 30 percent without losing any of the key information. Rules: eliminate every redundant phrase, cut every sentence that does not add new information, replace wordy constructions with direct ones, and shorten or remove any examples that are not essential. Show me the edited version followed by a brief note on what was cut and why. Original: [paste here]"}, {"id": "wr5", "tool": "ChatGPT", "cat": "Writing", "title": "Short Story Opening Scene", "tags": ["Fiction", "Creative"], "credit": "PromptBlud Team", "text": "Write the opening scene of a short story with this premise: [describe]. Requirements: start in the middle of the action, establish the character and setting within the first three paragraphs, create a specific and immediate conflict or tension, use showing not telling throughout, and end the scene on a beat that makes it impossible not to read the next part. Around 400 words."}, {"id": "wr6", "tool": "Claude", "cat": "Writing", "title": "Keynote Speech Draft", "tags": ["Speech", "Presentation"], "credit": "PromptBlud Team", "text": "Write a [X]-minute keynote speech about [topic] for [audience]. Structure: an opening that does not begin with a self-introduction, a central thesis stated clearly within the first two minutes, three supporting points each anchored with a specific story or example, a transition that connects back to the opening, and a closing call to action or challenge. Write the full speech, not an outline. Aim for spoken language, not written language."}, {"id": "wr7", "tool": "Claude", "cat": "Writing", "title": "Weekly Newsletter Issue", "tags": ["Newsletter", "Content"], "credit": "Community", "text": "Write a complete weekly newsletter issue for [brand or topic]. Sections: 1) A personal opener in two to three sentences that is conversational and specific, 2) One main piece of insight, analysis, or story around 300 words, 3) Three curated recommendations with a one-sentence reason for each, 4) A single question to prompt replies from readers. Write in the voice of a smart, direct friend sharing something they genuinely found useful this week."}, {"id": "wr8", "tool": "ChatGPT", "cat": "Writing", "title": "Platform-Specific Content Repurpose", "tags": ["Social Media", "Content"], "credit": "Community", "text": "Take this content: [paste your article, video script, or post] and repurpose it for three different platforms. For LinkedIn: a professional insight post with a strong opening line, around 150 words. For Twitter: a 280-character punchy observation that stands alone. For Instagram: a caption with a hook first line, a concise message, and a closing question to drive comments. Maintain the core idea but adapt the tone and format for each platform."}];
+
+var TOOL_COLORS={ChatGPT:'#10b981',Claude:'#9b6dff',Midjourney:'#ff4444',Gemini:'#ffd644'};
+var currentPrompt=null;
+function openModal(id){
+  var p=PROMPTS.find(function(x){return x.id===id;});
+  if(!p)return;
+  currentPrompt=p;
+  var color=TOOL_COLORS[p.tool]||'#888';
+  document.getElementById('mToolPip').style.background=color;
+  document.getElementById('mToolName').textContent=p.tool;
+  document.getElementById('mCat').textContent=p.cat;
+  document.getElementById('mTitle').textContent=p.title;
+  document.getElementById('mCredit').textContent='By '+p.credit;
+  var html=p.text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\[([^\]]+)\]/g,'<span class="ph">[$1]</span>');
+  document.getElementById('mPrompt').innerHTML=html;
+  var btn=document.getElementById('copyBtn');
+  btn.textContent='Copy Prompt';btn.classList.remove('copied');
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){document.getElementById('modalOverlay').classList.remove('open');document.body.style.overflow='';}
+function closeModalOutside(e){if(e.target===document.getElementById('modalOverlay'))closeModal();}
+function copyFull(){
+  if(!currentPrompt)return;
+  var btn=document.getElementById('copyBtn');
+  var text=currentPrompt.text;
+  function doFallbackCopy(){
+    var ta=document.createElement('textarea');
+    ta.value=text;
+    ta.style.cssText='position:fixed;top:0;left:0;opacity:0;';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try{document.execCommand('copy');}catch(e){}
+    document.body.removeChild(ta);
+    btn.textContent='Copied!';btn.classList.add('copied');
+    setTimeout(function(){btn.textContent='Copy Prompt';btn.classList.remove('copied');},2200);
+  }
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(text).then(function(){
+      btn.textContent='Copied!';btn.classList.add('copied');
+      setTimeout(function(){btn.textContent='Copy Prompt';btn.classList.remove('copied');},2200);
+    }).catch(function(){doFallbackCopy();});
+  } else {
+    doFallbackCopy();
+  }
+}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();});
+
+</script>
+</body>
+</html>
